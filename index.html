@@ -1,0 +1,1999 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="auto" data-color="holz" data-font="normal">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Holzrechner</title>
+<meta name="description" content="Taschenrechner für Holzbearbeitung – alle Maße in mm, offline nutzbar, Daten nur auf dem Gerät.">
+<meta name="theme-color" content="#6b4423">
+<link rel="icon" type="image/png" sizes="192x192" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAIAAADdvvtQAAAFi0lEQVR4nO3dr48dVRjG8XfJVuBwTVaREP6DIhAEAVUQVIMgISFUIBoEok3gT2AFAl1MXTWuCoXAY3A4HI6ErUAcMpmd6d6duc+dOc97zvfjmtzuzpz93nfmzv119ujDtwI41mu1NwC5ERAkBAQJAUFCQJAQECQEBAkBQbIuoMtnzy+fPe/n9oab5HZ7JhAkBAQJAUFCQJAQECQEBAkBQUJAkBAQJAQECQFBcrbqRfXlWZLHn3+62fbY6W2X1+4vEwgSAoKEgCAhIEgICJJ1j8KACSYQJAQECQFBQkCQEBAkBAQJAUFCQJAQECQEBMl57Q1w8fE7L1fd/uffWLqIngNaW8zh/95tT33tthjNwp/cVUxd7OrCbt5/8uvCH/jL9+8u+XU9lNT4yzkOpLM8lyUOJNV2Rm0GtFs3c72V1FpAN6WzdTdzN5XUWEZNBTSvZ/9u5uYltdRQIwF5pjPWakbpA/JPZ6y9jM4e3LuovQ3He3j/zvifzumMTTJ6+uKq1pboEgc0ridLOmPjjPI2lPIQNjlsZaynmIyijIezfM/GN1NPzDZ+u2datpNsAo2XOHU6E+NRlGsOZZpArdYT13cn1xxKE1DD9RRJG8oRUPP1FBkbShBQJ/UU6RpyD6ireopcDVkH1GE9RaKGfAPqtp4iS0OmAXVeT5GiIdOABt3WU/jvvmNAw73Nf/l2MCyC5xCyC8hzmUwYLo5XQJz6vJLzyZBXQAPqmbBdEKOAOPU5zPNkyCggZOQSEONnCcMhZBGQz3IkYrJoFgENGD+3clui+gGZ3JMycli6+gEN3O5btqwWyiggZFT5XRlbP/h6efXvt599cOvNvrn86eLNt9f+8B+/++rPP34/fJtPvvj6vY82+cLe4Y0cdd/FwQSCpGZADueADai7jBYTyOqsMAuTRbMICHlVC4jj1wlVXMz6E8hkFGfksHT1A0JqBARJnYB48capVH+BBxMIEgKChIAgISBIKgTEJcSNVFnYmhOIh2AnUXcZOYRBQkCQZPpI4u388PjL2puQFRMIEgKChIAgOf/r7392/6V3br8JjrL/X5MJBMn53Tde3/2XciV6K/v/NZlAkBAQJFxIjNjyrc3NYwJBUjOg+Zeo4wh1l7FCQLm+EzSRKgvLIQwSAoKEgCAhIEjqBDSc7vFATFT9g+6YQJAQECT1A+IodjSHpasWEJcTT6jiYtafQEjNIiCHUZyOyaLVDIij2EnwSfVIrHJAXFE8TvXrhwMmECRGATGEFrJaqMpf91Twoa2r+By/wmoChdl9y5PbElkE5HBPSsdk0SwCCh6OLWN18CpcAkJSRgExhA4zHD9hFdAYDU3YLohXQOP7lu2S7W+8FFbjJ9wCCr8FsmK4OHYBBSdD13me+gwcAxrrvCH/3TcNiJOh8D71GZgGFN03lKKecA4oOm4oSz1hHlB02VCiesI/oOisoVz1RIqAopuG0tUTWQKKDhrKWE8kCiiabihpPWHyktZVJt8Mmv1VsJN7Qq56ItcEKiZLnHoUZa8nMk6gwXgUZZxDeQ9bY4kDirSHswYGz+Dswb2L2tsgeXh/+u1jzhnND7hPX1xV2ZJTSR9Q4Z9Re+kUuQ9hE5MjWnhkNE8n9TFroqmA4lUNFfuXdNPDw5bqifYCKm7KKLYv6cBlhcbSKdoMaLBbSb11M2g8oOJARmPLk1p49bLtdIouAhosLEnUQzeDjnY1rv9pTxtTV9GMdbrbMfuTr+2p22ImWIX/EcRx8j0bDysEBAkBQUJAkBAQJAQECQFBQkCQEBAkBAQJAUFCQJAQECQEBAkBQUJAkBAQJAQECQFBQkCQEBAkBAQJAUFCQJAQECQEBAkBQUJAkBAQJAQECQFBQkCQEBAkBAQJAUFCQJAQECT/AeBuAC7O32z0AAAAAElFTkSuQmCC">
+<link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAFWUlEQVR4nO3dMascVRjG8XOTaxG0sBPS+hVicatYmEAgSIogWgSEdElt0llYevETSCCQLoKkCASSSixS+Ens7CxixOLAcDKzz2Rm3Z33Oef8f51w3Ttz9n/fObu5d+fk/hefJmCXC9EHAF/EAYk4IBEHJOKARByQiAMScUBaEcf5k6fnT542/MU+R2LyxUwOSMQBiTggEQck4oBEHJCIAxJxQCIOSCfLf00wv7P23Z2vjnk8wZo/x1UnyOSARByQiAMScUAiDkjEAWnFS1n0hskBiTggEQck4oBEHJCIAxJxQCIOSMQB6TT6AMLc/Oyf5V/8/I8eF6qjc15Vw/z/20krjZ/k/wli4cM2HEqbJ7akiasPXi9/wN9+PHvv92qvktb+VXYmi1U1zJtppaVE2olDZXHAJqZUJW0k0kIcO7M4ahNTOyupPZG645hmsXETU9NK6k2k1jgMsyi1kcjJ7SuXo49htbvXPij/0yqL0iiRR6/eRB3Jfup7+7yWMtLk2EZH7q+my8roUuKcxchohNRyialmctRbRpoc7ZHetz24OiZHuZp1ZTFSjhD/+VHB5GimjPTu8fvPD/c4Wiojq6gP6zjaKyOrpQ/fPcewai1lMTJsQTz3H6aTo4cyUnF2nvPDMQ7PlTo2w7O2i6PVfYbivP/wiqO3MjLbPrziGPRTRuZ5vkZxdLIJVQw3py5x+KyIA5PVsIijz63GlNvmwyKOQc9lZFYrEB+Hw4+Ip/CViY9jYPVDE8hnHYLj6PwVimLyysVocsBNZByMjRkOw4PJASns9zmONDZev3z2688/zX/ND49fXPrwo+WP+e/btw+//nz+a27euXf1y2+WP+ZCsb/wweSAFBNH+Cv46oSsWPDkYCs6L3Z9uKxACoiDa8p+tl+3yMnBNWWJwFXisgKJOCBtHQdvme8h6q10Jgck4oBEHJCIA9KmcbAb3VvInpTJAYk4IDl+Zsixff/tjehDqAOTAxJxQCIOSKd//vX3ht+usg//9rTZU8bkgHT6yceXNvx2/A7YAWz2lDE5IBEHpB7fBDvGX7w1ickBiTggbRrH8NfAM3d0xk4hf1HN5IBEHJCIAxJxQNo6Dvake4j6fB8mByTigBQZB1eWJQJXKSAOzzsh+tt+3bisQAqOgyvLvNj1iYmDK8tafEgtvITFwbth7xV+M/PWxvvZ9Vtn128d9jEvXLx4/svvh33MKkReVhgeM8LHRmLPgRnBcTA8dnIYGyk8jhJ9ZD7rEB8H73ko4SsTH0fJ54cmitUKWMRR/ohYrc7GynMPHxvJJI7ksRY+TFbDJY7U/SsXk1coJaM4Sr314Xm+XnH0uflw22oMvOJI/fVhW0YyjCP5rdE2DM/aMY7UzebUcBNaCrtd+RLlh8A39ln6zleTgenkyFrdf1RRRjKPI7XYRy1lJP84Ult9VFRGMt9zlEY3oaluCzLK2r+MVMXkyEarWdcIqbGMVNHkGNQ1QirNIju5feVy9DGsdvfaOx+wb9vHqIxHr95EHcl+qowjTfpIZolMr3rVlZFqvKyUprdKDE9kmkVdl5JS3XFkO++muXElOzfI9WaRtRBHpm64etRK1Ium2rPI2okjm7kn7wErmXkh3UYWWWtxZEtu27yqlSVvq7SURdZmHIMNbu7dXhODZk8sK5+5A4bScBClLk4yGz2jq1rppIaRHs856/P5XqWaf3jD9ogDEnFAIg5IxAGJOCARByTigEQckIgDEnFAIg5IxAGJOCARByTigEQckIgDEnFAIg5IxAGJOCARByTigEQckIgDEnFAIg5IxAGJOCARByTigEQckIgD0n//td9PYpoJBAAAAABJRU5ErkJggg==">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Holzrechner">
+<style>
+:root{--bg:#f6efe6;--card:#fffdf9;--ink:#2b1d10;--muted:#7a6753;--wood:#8a5a2b;--wood2:#6b4423;--line:#e5d8c6;--accent:#b7791f;--good:#2e7d32;--bad:#b3261e;--result:#fbf3e4;--radius:14px;--fs:16px}
+html[data-color="gruen"]{--wood:#4a7c59;--wood2:#33573f;--accent:#7fb069;--bg:#eef4ec;--line:#d3e0d0;--result:#eef6ea}
+html[data-color="blau"]{--wood:#3d6e9e;--wood2:#2b4f73;--accent:#5b9bd5;--bg:#edf2f7;--line:#d2dee9;--result:#eaf2fa}
+html[data-color="graphit"]{--wood:#555;--wood2:#333;--accent:#c98a2d;--bg:#f0f0f0;--line:#ddd;--result:#f5f0e6}
+html[data-font="klein"]{--fs:14.5px}
+html[data-font="gross"]{--fs:18px}
+@media (prefers-color-scheme:dark){
+  html[data-theme="auto"]{--bg:#1d1712;--card:#2a211a;--ink:#f3e9dc;--muted:#b8a48d;--line:#463829;--result:#33271b}
+}
+html[data-theme="dunkel"]{--bg:#1d1712;--card:#2a211a;--ink:#f3e9dc;--muted:#b8a48d;--line:#463829;--result:#33271b}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:var(--fs);padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+header{background:linear-gradient(135deg,var(--wood2),var(--wood));color:#fff;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;display:flex;align-items:center;gap:10px}
+header h1{margin:0;font-size:23px;flex:1}
+header p{margin:2px 0 0;opacity:.88;font-size:13px}
+.iconbtn{background:rgba(255,255,255,.16);color:#fff;border:0;border-radius:10px;width:42px;height:42px;font-size:20px}
+main{max-width:780px;margin:0 auto;padding:14px 12px 8px}
+section.view{display:none}
+section.view.active{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:14px;box-shadow:0 1px 3px rgba(80,50,20,.06)}
+.card h2{margin:0 0 4px;font-size:1.18em}
+.card h3{margin:18px 0 6px;font-size:1.02em}
+.hint{color:var(--muted);font-size:.88em;margin:0 0 12px;line-height:1.45}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:380px){.grid{grid-template-columns:1fr}}
+label{display:block;font-size:.82em;color:var(--muted);margin-bottom:4px;font-weight:600}
+input,select,textarea{width:100%;font-size:16px;padding:11px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);outline:none;font-family:inherit}
+input:focus,select:focus,textarea:focus{border-color:var(--accent)}
+.field{margin-bottom:10px}
+.check{display:flex;align-items:center;gap:10px;padding:10px 0;font-weight:600}
+.check input{width:22px;height:22px;flex:0 0 auto}
+.result{background:var(--result);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:12px;line-height:1.65;word-break:break-word}
+.result:empty{display:none}
+.result b{color:var(--wood2)}
+html[data-theme="dunkel"] .result b{color:var(--accent)}
+@media (prefers-color-scheme:dark){html[data-theme="auto"] .result b{color:var(--accent)}}
+.result .big{font-size:1.3em;font-weight:800}
+.steps{margin-top:10px;font-size:.9em;color:var(--muted);line-height:1.55}
+.steps b{color:var(--ink)}
+.err{color:var(--bad);font-weight:600}
+button{font-family:inherit;cursor:pointer;font-size:var(--fs)}
+.btn{background:var(--wood);color:#fff;border:0;border-radius:10px;padding:12px 16px;font-weight:700;width:100%}
+.btn:active{background:var(--wood2)}
+.btn.secondary{background:var(--result);color:var(--wood2);border:1px solid var(--line)}
+.btn.danger{background:#fbe9e7;color:var(--bad)}
+.btnrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.searchbox{width:100%;font-size:17px;padding:14px;border-radius:12px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tiles.top3{grid-template-columns:1fr}
+@media(min-width:600px){.tiles.top3{grid-template-columns:1fr 1fr 1fr}}
+.field:has(textarea),label.check{grid-column:1/-1}
+@media(max-width:380px){.tiles{grid-template-columns:1fr}}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;text-align:left;color:var(--ink);width:100%}
+.tile .ic{font-size:24px;display:block;margin-bottom:5px}
+.tile b{display:block;font-size:1em}
+.tile span{color:var(--muted);font-size:.85em;line-height:1.35;display:block;margin-top:2px}
+.tile.top{border:2px solid var(--accent)}
+.grouptitle{margin:18px 2px 8px;font-size:.85em;text-transform:uppercase;letter-spacing:.6px;color:var(--muted)}
+#display{width:100%;font-size:34px;font-weight:700;text-align:right;padding:16px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);min-height:72px;word-break:break-all}
+#calcResult{text-align:right;color:var(--muted);min-height:26px;margin:6px 2px 10px}
+#calcResult b{color:var(--wood2);font-size:1.25em}
+.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.keys button{font-size:22px;font-weight:650;padding:16px 0;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.keys button:active{background:var(--result)}
+.keys .op{background:var(--result);color:var(--wood2)}
+.keys .eq{background:var(--wood);color:#fff;border-color:var(--wood)}
+.keys .mem{font-size:15px;padding:11px 0}
+.hist{font-size:.92em;color:var(--muted);line-height:1.7}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom);z-index:20}
+nav button{flex:1;background:none;border:0;padding:8px 2px 6px;font-size:11.5px;color:var(--muted);font-weight:650;line-height:1.25}
+nav button .ic{display:block;font-size:19px;margin-bottom:1px}
+nav button.active{color:var(--wood2);box-shadow:inset 0 2.5px 0 var(--accent)}
+.part{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.part:last-child{border-bottom:0}
+.part small{color:var(--muted);display:block;margin-top:2px}
+.del{background:#fbe9e7;color:var(--bad);border:0;border-radius:8px;padding:8px 11px;font-weight:700;height:fit-content}
+.empty{color:var(--muted);text-align:center;padding:14px 0}
+table{width:100%;border-collapse:collapse;font-size:.92em}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-size:.78em;text-transform:uppercase;letter-spacing:.4px}
+td.num,th.num{text-align:right}
+.formula{padding:11px 0;border-bottom:1px solid var(--line);display:flex;gap:10px}
+.formula:last-child{border-bottom:0}
+.formula .grow{flex:1}
+.formula b{display:block}
+.formula code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em;color:var(--wood2);background:var(--result);padding:2px 6px;border-radius:6px;display:inline-block;margin:4px 0}
+.formula p{margin:2px 0 0;color:var(--muted);font-size:.88em;line-height:1.45}
+.star{background:none;border:0;font-size:22px;color:var(--muted);height:fit-content;padding:2px}
+.star.on{color:var(--accent)}
+.sheet{width:100%;height:auto;background:var(--card);border:1px solid var(--line);border-radius:10px;margin-top:10px}
+footer{max-width:780px;margin:0 auto;padding:4px 16px 18px;color:var(--muted);font-size:.8em;line-height:1.5}
+#printArea{display:none}
+@media print{
+  body>*{display:none!important}
+  #printArea{display:block!important;color:#000;font-family:Arial,sans-serif;padding:10mm}
+  #printArea table{width:100%;border-collapse:collapse}
+  #printArea th,#printArea td{border:1px solid #999;padding:6px;text-align:left}
+}
+</style>
+</head>
+<body>
+<header>
+  <div style="flex:1"><h1>🪵 Holzrechner</h1><p>Alle Maße in mm · offline · Daten nur auf deinem Gerät</p></div>
+  <button class="iconbtn" id="headSearch" aria-label="Suche">🔎</button>
+  <button class="iconbtn" id="headSettings" aria-label="Einstellungen">⚙️</button>
+</header>
+<main>
+  <section class="view" id="view-start"></section>
+  <section class="view" id="view-rechner"></section>
+  <section class="view" id="view-tool"></section>
+  <section class="view" id="view-projekte"></section>
+  <section class="view" id="view-formeln"></section>
+  <section class="view" id="view-einstellungen"></section>
+  <section class="view" id="view-mehr"></section>
+</main>
+<footer>Holzrechner Version 2 · Alle Angaben ohne Gewähr – vor dem Zuschnitt Maße am Werkstück prüfen. Dichten sind Richtwerte.</footer>
+<nav id="bottomNav">
+  <button data-nav="start"><span class="ic">🏠</span>Start</button>
+  <button data-nav="rechner"><span class="ic">🧮</span>Rechner</button>
+  <button data-nav="zuschnitt"><span class="ic">🪚</span>Zuschnitt</button>
+  <button data-nav="projekte"><span class="ic">📋</span>Projekte</button>
+  <button data-nav="mehr"><span class="ic">☰</span>Mehr</button>
+</nav>
+<div id="printArea"></div>
+<script>
+/* Holzrechner v2 – reine Rechenfunktionen (Browser + Node-Tests).
+   Alle Längen in mm, Flächen in mm², Winkel in Grad. */
+(function (root) {
+  'use strict';
+  var HR = { version: 2 };
+  var PI = Math.PI, D2R = PI / 180, R2D = 180 / PI;
+
+  HR.round2 = function (n) { return Math.round((n + Number.EPSILON) * 100) / 100; };
+
+  /* Fläche je nach Größe in mm², cm² oder m² (Simons Vorgabe) */
+  HR.formatArea = function (mm2) {
+    var a = Math.abs(mm2);
+    if (a >= 100000) return { value: mm2 / 1e6, unit: 'm²' };
+    if (a >= 100) return { value: mm2 / 100, unit: 'cm²' };
+    return { value: mm2, unit: 'mm²' };
+  };
+
+  /* Sicherer Ausdrucks-Parser: + − × ÷ Klammern, Prozent-Postfix,
+     Potenz ^ (rechtsassoziativ), √ / sqrt(...), π. Dezimalkomma erlaubt. */
+  HR.evaluate = function (expr) {
+    var s = String(expr).replace(/,/g, '.').replace(/×/g, '*').replace(/÷/g, '/')
+      .replace(/−/g, '-').replace(/π/g, 'pi').replace(/\s+/g, '');
+    if (!s) throw new Error('leer');
+    var i = 0;
+    function peek() { return s[i]; }
+    function parseExpr() {
+      var v = parseTerm();
+      while (peek() === '+' || peek() === '-') { var op = s[i++]; var r = parseTerm(); v = op === '+' ? v + r : v - r; }
+      return v;
+    }
+    function parseTerm() {
+      var v = parsePower();
+      while (peek() === '*' || peek() === '/') {
+        var op = s[i++]; var r = parsePower();
+        if (op === '/' && r === 0) throw new Error('Division durch 0');
+        v = op === '*' ? v * r : v / r;
+      }
+      return v;
+    }
+    function parsePower() {
+      var v = parseFactor();
+      if (peek() === '^') { i++; v = Math.pow(v, parsePower()); }
+      return v;
+    }
+    function parseFactor() {
+      var v;
+      if (peek() === '-') { i++; v = -parseFactor(); }
+      else if (peek() === '+') { i++; v = parseFactor(); }
+      else if (peek() === '√') { i++; v = Math.sqrt(parseFactor()); }
+      else if (s.slice(i, i + 4) === 'sqrt') {
+        i += 4;
+        if (peek() !== '(') throw new Error('Klammer fehlt');
+        i++; v = Math.sqrt(parseExpr());
+        if (peek() !== ')') throw new Error('Klammer fehlt'); i++;
+      }
+      else if (s.slice(i, i + 2) === 'pi') { i += 2; v = PI; }
+      else if (peek() === '(') { i++; v = parseExpr(); if (peek() !== ')') throw new Error('Klammer fehlt'); i++; }
+      else {
+        var m = /^[0-9]*\.?[0-9]+/.exec(s.slice(i));
+        if (!m) throw new Error('Zahl erwartet');
+        v = parseFloat(m[0]); i += m[0].length;
+      }
+      while (peek() === '%') { i++; v = v / 100; }
+      return v;
+    }
+    var result = parseExpr();
+    if (i !== s.length) throw new Error('Ungültiges Zeichen');
+    if (!isFinite(result)) throw new Error('Kein Ergebnis');
+    return result;
+  };
+
+  /* Flächen in mm², Umfang in mm */
+  HR.area = function (shape, p) {
+    switch (shape) {
+      case 'rechteck': return { area: p.a * p.b, perimeter: 2 * (p.a + p.b) };
+      case 'kreis': return { area: PI * p.a * p.a / 4, perimeter: PI * p.a };
+      case 'halbkreis': return { area: PI * p.a * p.a / 8, perimeter: PI * p.a / 2 + p.a };
+      case 'dreieck': return { area: p.a * p.h / 2, perimeter: (p.b && p.c) ? p.a + p.b + p.c : null };
+      case 'trapez': return { area: (p.a + p.c) / 2 * p.h, perimeter: (p.b && p.d) ? p.a + p.b + p.c + p.d : null };
+      case 'parallelogramm': return { area: p.a * p.h, perimeter: p.b ? 2 * (p.a + p.b) : null };
+      case 'ring': return { area: PI * (p.a * p.a - p.b * p.b) / 4, perimeter: PI * (p.a + p.b) };
+      case 'ellipse': {
+        var x = p.a / 2, y = p.b / 2;
+        var per = PI * (3 * (x + y) - Math.sqrt((3 * x + y) * (x + 3 * y)));
+        return { area: PI * x * y, perimeter: per };
+      }
+      case 'vieleck': {
+        var n = p.n;
+        return { area: n * p.a * p.a / (4 * Math.tan(PI / n)), perimeter: n * p.a };
+      }
+      case 'kreissektor': {
+        var w = p.w * D2R;
+        return { area: 0.5 * p.r * p.r * w, perimeter: 2 * p.r + p.r * w };
+      }
+      case 'kreissegment': {
+        var t = p.w * D2R;
+        return { area: 0.5 * p.r * p.r * (t - Math.sin(t)), perimeter: p.r * t + 2 * p.r * Math.sin(t / 2) };
+      }
+      default: throw new Error('Unbekannte Form');
+    }
+  };
+
+  HR.weightKg = function (areaMm2, thicknessMm, densityKgM3, count) {
+    return areaMm2 * thicknessMm * (count || 1) / 1e9 * densityKgM3;
+  };
+
+  HR.miter = function (corners) {
+    return { interior: (corners - 2) * 180 / corners, sawAngle: 180 / corners };
+  };
+  HR.diagonal = function (l, b) {
+    return { diagonal: Math.hypot(l, b), angle: Math.atan2(b, l) * R2D };
+  };
+  HR.polygon = function (corners, sideLength) {
+    var n = corners, a = sideLength;
+    var circumradius = a / (2 * Math.sin(PI / n));
+    var apothem = a / (2 * Math.tan(PI / n));
+    return {
+      corners: n, side: a, perimeter: n * a,
+      area: n * a * a / (4 * Math.tan(PI / n)),
+      circumradius: circumradius, circumdiameter: 2 * circumradius,
+      apothem: apothem, incircleDiameter: 2 * apothem,
+      interiorAngle: (n - 2) * 180 / n, miterAngle: 180 / n
+    };
+  };
+  HR.polygonSideFromDiameter = function (corners, circumdiameter) {
+    return circumdiameter * Math.sin(PI / corners);
+  };
+  HR.star = function (points, outerR, innerR) {
+    var step = PI / points, area = 0, perimeter = 0;
+    for (var k = 0; k < 2 * points; k++) {
+      var r1 = (k % 2 === 0) ? outerR : innerR;
+      var r2 = (k % 2 === 0) ? innerR : outerR;
+      area += 0.5 * r1 * r2 * Math.sin(step);
+      perimeter += Math.sqrt(r1 * r1 + r2 * r2 - 2 * r1 * r2 * Math.cos(step));
+    }
+    return { area: area, perimeter: perimeter, outerDiameter: 2 * outerR, innerDiameter: 2 * innerR, pointStepAngle: 360 / (2 * points) };
+  };
+
+  /* Segmentring (runde Schneidebretter / Deko) */
+  HR.segmentRing = function (outerD, innerD, segments, kerf) {
+    kerf = kerf || 0;
+    var n = segments, R = outerD / 2, r = innerD / 2;
+    var outerChord = outerD * Math.sin(PI / n);
+    var innerChord = innerD * Math.sin(PI / n);
+    var trapezoidHeight = (R - r) * Math.cos(PI / n);
+    return {
+      segments: n, miterAngle: 180 / n, segmentAngle: 360 / n,
+      outerChord: outerChord, innerChord: innerChord,
+      ringWidth: R - r, trapezoidHeight: trapezoidHeight,
+      blankLength: outerChord + kerf, blankWidth: trapezoidHeight,
+      stripLengthForAll: n * (outerChord + kerf) - kerf,
+      ringArea: PI * (R * R - r * r)
+    };
+  };
+
+  /* Kreis / Bogen */
+  HR.circleArc = function (radius, angleDeg) {
+    var t = angleDeg * D2R;
+    return {
+      radius: radius, diameter: 2 * radius, circumference: 2 * PI * radius,
+      circleArea: PI * radius * radius, angle: angleDeg,
+      arcLength: radius * t, chord: 2 * radius * Math.sin(t / 2),
+      sagitta: radius * (1 - Math.cos(t / 2)),
+      sectorArea: 0.5 * radius * radius * t,
+      segmentArea: 0.5 * radius * radius * (t - Math.sin(t))
+    };
+  };
+  HR.arcFromChordSagitta = function (chord, sagitta) {
+    var r = (chord * chord / 4 + sagitta * sagitta) / (2 * sagitta);
+    var angle = 2 * Math.asin(Math.min(1, chord / (2 * r))) * R2D;
+    var arc = HR.circleArc(r, angle);
+    arc.chord = chord; arc.sagitta = sagitta;
+    return arc;
+  };
+
+  /* Aufteilungen */
+  HR.slats = function (total, count, slatWidth) {
+    var gap = (total - count * slatWidth) / (count + 1), starts = [];
+    for (var k = 0; k < count; k++) starts.push(gap + k * (slatWidth + gap));
+    return { gap: gap, starts: starts };
+  };
+  HR.holes = function (total, count, edge) {
+    if (count < 2) return { spacing: null, positions: [total / 2] };
+    var spacing = (total - 2 * edge) / (count - 1), positions = [];
+    for (var k = 0; k < count; k++) positions.push(edge + k * spacing);
+    return { spacing: spacing, positions: positions };
+  };
+  HR.cutPieces = function (boardLength, pieceLength, kerf) {
+    var count = Math.floor((boardLength + kerf) / (pieceLength + kerf));
+    var used = count > 0 ? count * pieceLength + (count - 1) * kerf : 0;
+    return { count: count, used: used, rest: boardLength - used };
+  };
+  HR.lengthForPieces = function (count, pieceLength, kerf) {
+    return count > 0 ? count * pieceLength + (count - 1) * kerf : 0;
+  };
+
+  /* ---------- Kreissäge ---------- */
+  /* Gehrungsschnitt: lange/kurze Seite und Schnittlänge bei Werkstückbreite */
+  HR.sawMiterCut = function (width, angleDeg, kerf) {
+    var t = angleDeg * D2R;
+    return {
+      angle: angleDeg, width: width,
+      lengthDifference: width * Math.tan(t),
+      cutLength: width / Math.cos(t),
+      kerfAlongCut: (kerf || 0) / Math.cos(t)
+    };
+  };
+  /* Parallelanschlag: Maßskala zeigt meist zur dem Anschlag zugewandten
+     Blattseite. Sollmaß = Breite des Werkstücks zwischen Anschlag und Schnitt. */
+  HR.fenceSetting = function (desiredWidth, kerf) {
+    return {
+      desiredWidth: desiredWidth, kerf: kerf,
+      fenceToBladeNearSide: desiredWidth,
+      fenceToBladeCenter: desiredWidth + kerf / 2,
+      fenceToBladeFarSide: desiredWidth + kerf,
+      offcutStartsAt: desiredWidth + kerf
+    };
+  };
+
+  /* ---------- Oberfräse (ohne Drehzahl) ---------- */
+  /* Schablonen-Offset = (Kopierring − Fräser) / 2 */
+  HR.routerTemplate = function (finishedSize, bitD, bushingD, mode) {
+    var offset = (bushingD - bitD) / 2;
+    /* aussen: Schablone innen geführt -> Schablone größer;
+       innen (Tasche/Ausschnitt): Schablone kleiner */
+    var template = (mode === 'innen') ? finishedSize - 2 * offset : finishedSize + 2 * offset;
+    return { offset: offset, finishedSize: finishedSize, templateSize: template, mode: mode || 'aussen' };
+  };
+  /* Nut/Tasche in mehreren Bahnen fräsen */
+  HR.routerPasses = function (targetWidth, bitD, stepoverPercent) {
+    var step = bitD * (stepoverPercent || 50) / 100;
+    if (targetWidth <= bitD) return { passes: 1, stepover: 0, positions: [targetWidth / 2] };
+    var passes = 1 + Math.ceil((targetWidth - bitD) / step);
+    var realStep = (targetWidth - bitD) / (passes - 1);
+    var positions = [];
+    for (var k = 0; k < passes; k++) positions.push(bitD / 2 + k * realStep);
+    return { passes: passes, stepover: realStep, positions: positions };
+  };
+  HR.routerDepthPasses = function (totalDepth, maxPerPass) {
+    var passes = Math.max(1, Math.ceil(totalDepth / maxPerPass));
+    return { passes: passes, depthPerPass: totalDepth / passes };
+  };
+  /* Kreisschablone / Zirkelvorrichtung: Abstand Drehpunkt–Fräsermitte */
+  HR.routerCircleJig = function (desiredDiameter, bitD, mode) {
+    var r = desiredDiameter / 2;
+    /* aussen: Fräser läuft außen -> Mitte um Fräserradius näher;
+       innen (Loch): Mitte um Fräserradius weiter */
+    var centerDistance = (mode === 'innen') ? r + bitD / 2 : r - bitD / 2;
+    return { desiredDiameter: desiredDiameter, centerDistance: centerDistance, mode: mode || 'aussen' };
+  };
+  /* Falz mit Oberfräse: Anschlag/Anlaufring-Maße */
+  HR.routerRabbet = function (boardThickness, rabbetWidth, rabbetDepth) {
+    return {
+      remainingThickness: boardThickness - rabbetDepth,
+      rabbetWidth: rabbetWidth, rabbetDepth: rabbetDepth,
+      glueAreaPerMeter: rabbetWidth * 1000
+    };
+  };
+
+  /* ---------- Tischfräse (ohne Drehzahl) ---------- */
+  /* Nut: Anschlagabstand zur Werkzeugkante, Restwandstärke */
+  HR.tableRouterGroove = function (boardWidth, boardThickness, grooveWidth, grooveDepth, grooveFromEdge) {
+    return {
+      fenceToCutterNearEdge: grooveFromEdge,
+      fenceToCutterCenter: grooveFromEdge + grooveWidth / 2,
+      fenceToCutterFarEdge: grooveFromEdge + grooveWidth,
+      remainingWall: boardWidth - grooveFromEdge - grooveWidth,
+      remainingThickness: boardThickness - grooveDepth
+    };
+  };
+  HR.tableRouterRabbet = function (boardThickness, rabbetWidth, rabbetDepth, cutterDiameter) {
+    return {
+      fenceOffsetFromCutterTangent: rabbetWidth,
+      cutterExposure: rabbetWidth,
+      remainingThickness: boardThickness - rabbetDepth,
+      maxRabbetWidthWithCutter: cutterDiameter / 2
+    };
+  };
+  /* Profil: Zustellung in Schritten, Reststärke an der dünnsten Stelle */
+  HR.tableRouterProfile = function (boardThickness, profileDepth, maxPerPass) {
+    var passes = Math.max(1, Math.ceil(profileDepth / maxPerPass));
+    var steps = [];
+    for (var k = 1; k <= passes; k++) steps.push(profileDepth * k / passes);
+    return { passes: passes, steps: steps, remainingThickness: boardThickness - profileDepth };
+  };
+
+  /* ---------- Zuschnitt 1D (Leisten/Bretter, First-Fit-Decreasing) ---------- */
+  HR.cut1d = function (stockLength, pieces, kerf, allowance) {
+    kerf = kerf || 0; allowance = allowance || 0;
+    var items = [];
+    (pieces || []).forEach(function (p) {
+      var n = p.count || 1;
+      for (var k = 0; k < n; k++) items.push({ name: p.name || 'Teil', length: p.length + allowance, netLength: p.length });
+    });
+    items.sort(function (a, b) { return b.length - a.length; });
+    var bins = [], unplaced = [];
+    items.forEach(function (it) {
+      if (it.length > stockLength) { unplaced.push(it); return; }
+      var placed = false;
+      for (var b = 0; b < bins.length; b++) {
+        var need = bins[b].pieces.length ? it.length + kerf : it.length;
+        if (bins[b].used + need <= stockLength + 1e-9) {
+          bins[b].pieces.push(it); bins[b].used += need; placed = true; break;
+        }
+      }
+      if (!placed) bins.push({ pieces: [it], used: it.length });
+    });
+    bins.forEach(function (bin) { bin.rest = stockLength - bin.used; });
+    var totalStock = bins.length * stockLength;
+    var netUsed = items.reduce(function (s, it) { return s + it.netLength; }, 0);
+    return {
+      stockLength: stockLength, bins: bins, unplaced: unplaced,
+      stockCount: bins.length,
+      wasteLength: totalStock - netUsed,
+      wastePercent: totalStock ? (totalStock - netUsed) / totalStock * 100 : 0
+    };
+  };
+
+  /* ---------- Zuschnitt 2D (Platte, Guillotine-Packung) ----------
+     Teile mit grainFixed=true werden nie gedreht (Maserung beachten).
+     Zugaben (Hobeln/Schleifen/Besäumen) vergrößern das Schnittmaß. */
+  HR.cut2d = function (plateLength, plateWidth, parts, kerf, allowanceLength, allowanceWidth) {
+    kerf = kerf || 0; allowanceLength = allowanceLength || 0; allowanceWidth = allowanceWidth || 0;
+    var items = [];
+    (parts || []).forEach(function (p) {
+      var n = p.count || 1;
+      for (var k = 0; k < n; k++) {
+        items.push({
+          name: p.name || 'Teil',
+          length: p.length + allowanceLength, width: p.width + allowanceWidth,
+          netLength: p.length, netWidth: p.width,
+          grainFixed: !!p.grainFixed
+        });
+      }
+    });
+
+    function packOnce(sortedItems, preferRotated) {
+      var plates = [], unplaced = [];
+      function tryPlace(plate, it) {
+        var best = null;
+        plate.free.forEach(function (fr, idx) {
+          [false, true].forEach(function (rot) {
+            if (rot && it.grainFixed) return;
+            var w = rot ? it.width : it.length, h = rot ? it.length : it.width;
+            if (w <= fr.w + 1e-9 && h <= fr.h + 1e-9) {
+              var score = fr.w * fr.h - w * h + ((rot === preferRotated) ? 0 : 1);
+              if (!best || score < best.score) best = { idx: idx, fr: fr, w: w, h: h, rot: rot, score: score };
+            }
+          });
+        });
+        if (!best) return false;
+        var fr = best.fr;
+        plate.placements.push({
+          name: it.name, x: fr.x, y: fr.y, length: best.w, width: best.h,
+          netLength: it.netLength, netWidth: it.netWidth, rotated: best.rot, grainFixed: it.grainFixed
+        });
+        plate.free.splice(best.idx, 1);
+        var rightW = fr.w - best.w - kerf, topH = fr.h - best.h - kerf;
+        if (rightW > 0.01) plate.free.push({ x: fr.x + best.w + kerf, y: fr.y, w: rightW, h: best.h });
+        if (topH > 0.01) plate.free.push({ x: fr.x, y: fr.y + best.h + kerf, w: fr.w, h: topH });
+        return true;
+      }
+      sortedItems.forEach(function (it) {
+        var fitsPlate = (it.length <= plateLength && it.width <= plateWidth) ||
+          (!it.grainFixed && it.width <= plateLength && it.length <= plateWidth);
+        if (!fitsPlate) { unplaced.push(it); return; }
+        var done = false;
+        for (var i = 0; i < plates.length && !done; i++) done = tryPlace(plates[i], it);
+        if (!done) {
+          var plate = { placements: [], free: [{ x: 0, y: 0, w: plateLength, h: plateWidth }] };
+          plates.push(plate);
+          if (!tryPlace(plate, it)) { plates.pop(); unplaced.push(it); }
+        }
+      });
+      return { plates: plates, unplaced: unplaced };
+    }
+
+    /* Mehrere Strategien testen, beste (wenigste Platten) nehmen */
+    var strategies = [
+      { sort: function (a, b) { return b.length * b.width - a.length * a.width; }, rot: false },
+      { sort: function (a, b) { return b.length * b.width - a.length * a.width; }, rot: true },
+      { sort: function (a, b) { return Math.max(b.length, b.width) - Math.max(a.length, a.width); }, rot: false },
+      { sort: function (a, b) { return Math.max(b.length, b.width) - Math.max(a.length, a.width); }, rot: true }
+    ];
+    var bestResult = null;
+    strategies.forEach(function (st) {
+      var sorted = items.slice().sort(st.sort);
+      var res = packOnce(sorted, st.rot);
+      if (!bestResult || res.unplaced.length < bestResult.unplaced.length ||
+          (res.unplaced.length === bestResult.unplaced.length && res.plates.length < bestResult.plates.length)) {
+        bestResult = res;
+      }
+    });
+    var plates = bestResult.plates, unplaced = bestResult.unplaced;
+    var plateArea = plateLength * plateWidth;
+    var netArea = items.reduce(function (s, it) { return s + it.netLength * it.netWidth; }, 0);
+    var totalArea = plates.length * plateArea;
+    return {
+      plateLength: plateLength, plateWidth: plateWidth, plates: plates,
+      plateCount: plates.length, unplaced: unplaced,
+      netAreaMm2: netArea, totalAreaMm2: totalArea,
+      wasteAreaMm2: totalArea - netArea,
+      wastePercent: totalArea ? (totalArea - netArea) / totalArea * 100 : 0
+    };
+  };
+
+  /* ---------- Schneidebrett ---------- */
+  /* Leisten für Zielbreite: Anzahl aus Leistenbreite ODER Leistenbreite aus Anzahl */
+  HR.boardStrips = function (targetWidth, stripWidth, stripCount, boardLength, thickness, density) {
+    var count, actualWidth, neededStripWidth;
+    if (stripCount) {
+      count = stripCount;
+      neededStripWidth = targetWidth / count;
+      actualWidth = targetWidth;
+    } else {
+      count = Math.ceil(targetWidth / stripWidth);
+      neededStripWidth = stripWidth;
+      actualWidth = count * stripWidth;
+    }
+    var area = boardLength * actualWidth;
+    return {
+      count: count, stripWidth: neededStripWidth, actualWidth: actualWidth,
+      trimAmount: actualWidth - targetWidth,
+      glueJoints: count - 1, glueLengthTotal: (count - 1) * boardLength,
+      areaMm2: area, volumeMm3: area * thickness,
+      weightKg: density ? area * thickness / 1e9 * density : null
+    };
+  };
+  /* Stirnholz (Endgrain): verleimte Platte in Scheiben schneiden, drehen, neu verleimen */
+  HR.endgrain = function (gluedLength, gluedWidth, sliceThickness, kerf, finalThickness) {
+    kerf = kerf || 0;
+    var slices = Math.floor((gluedLength + kerf) / (sliceThickness + kerf));
+    var used = slices > 0 ? slices * sliceThickness + (slices - 1) * kerf : 0;
+    return {
+      slices: slices, usedLength: used, restLength: gluedLength - used,
+      finalLength: slices * sliceThickness, finalWidth: gluedWidth,
+      finalThickness: finalThickness || null,
+      glueJoints: Math.max(0, slices - 1)
+    };
+  };
+  /* Saft-/Griffrille: Fräsweg und Abstand der Schablone */
+  HR.juiceGroove = function (boardLength, boardWidth, inset, grooveWidth, grooveDepth, bitD) {
+    var pathL = boardLength - 2 * inset, pathW = boardWidth - 2 * inset;
+    return {
+      pathLength: pathL, pathWidth: pathW,
+      pathPerimeter: 2 * (pathL + pathW),
+      grooveAreaMm2: 2 * (pathL + pathW) * grooveWidth,
+      remainingThicknessNote: grooveDepth,
+      centerlineInset: inset + grooveWidth / 2,
+      templateInnerLength: pathL - grooveWidth + (bitD || grooveWidth),
+      templateInnerWidth: pathW - grooveWidth + (bitD || grooveWidth)
+    };
+  };
+  /* Fase und Eckenradius */
+  HR.chamfer = function (thickness, chamferWidth, angleDeg) {
+    var t = (angleDeg || 45) * D2R;
+    return {
+      chamferWidth: chamferWidth, angle: angleDeg || 45,
+      chamferDepth: chamferWidth * Math.tan(t),
+      chamferFaceWidth: chamferWidth / Math.cos(t),
+      remainingThickness: thickness - chamferWidth * Math.tan(t)
+    };
+  };
+  HR.cornerRadius = function (radius) {
+    return {
+      radius: radius, arcLength: PI * radius / 2,
+      removedAreaMm2: radius * radius - PI * radius * radius / 4,
+      centerInset: radius
+    };
+  };
+
+  /* ---------- Verbindungen ---------- */
+  HR.joints = {
+    tenon: function (thickness, tenonLength, clearance) {
+      var t = thickness / 3;
+      return {
+        tenonThickness: t, cheekEachSide: (thickness - t) / 2,
+        tenonLength: tenonLength,
+        mortiseDepth: tenonLength + (clearance === undefined ? 2 : clearance),
+        mortiseWidth: t
+      };
+    },
+    dovetail: function (thickness, boardWidth, tailCount, ratio) {
+      ratio = ratio || 6; /* 1:6 Weichholz, 1:8 Hartholz (Faustregel) */
+      var angle = Math.atan(1 / ratio) * R2D;
+      var pitch = boardWidth / tailCount;
+      return {
+        angle: angle, ratio: ratio, pitch: pitch,
+        tailWideEnd: pitch * 0.6, tailNarrowEnd: pitch * 0.6 - 2 * thickness / ratio,
+        pinWidth: pitch * 0.4, depth: thickness
+      };
+    },
+    dowel: function (thickness, jointLength, dowelCount, edgeDistance) {
+      var d = Math.round(thickness / 3 * 2) / 2; /* auf 0,5 mm gerundet */
+      var pos = HR.holes(jointLength, dowelCount, edgeDistance || 30);
+      return {
+        dowelDiameter: d, dowelLength: thickness * 2,
+        holeDepthEachSide: thickness, positions: pos.positions, spacing: pos.spacing
+      };
+    },
+    lamello: function (thickness) {
+      var size = thickness < 15 ? 'Nr. 0' : (thickness < 19 ? 'Nr. 10' : 'Nr. 20');
+      var dims = { 'Nr. 0': [47, 15, 4], 'Nr. 10': [53, 19, 4], 'Nr. 20': [56, 23, 4] }[size];
+      return { size: size, length: dims[0], width: dims[1], slotThickness: dims[2], slotDepth: dims[1] / 2 + 1 };
+    },
+    tongueGroove: function (thickness, tongueLength, clearance) {
+      clearance = clearance === undefined ? 0.2 : clearance;
+      var t = thickness / 3;
+      return {
+        tongueThickness: t, cheekEachSide: (thickness - t) / 2,
+        tongueLength: tongueLength,
+        grooveWidth: t + clearance, grooveDepth: tongueLength + 1
+      };
+    },
+    lapJoint: function (thicknessA, thicknessB, overlapLength) {
+      return {
+        cutDepthA: thicknessA / 2, cutDepthB: thicknessB / 2,
+        remainingA: thicknessA / 2, remainingB: thicknessB / 2,
+        glueAreaMm2: overlapLength * Math.min(thicknessA, thicknessB) * 2
+      };
+    }
+  };
+
+  /* ---------- Korpus & Schubladen ---------- */
+  HR.carcass = function (outerW, outerH, outerD, thickness, backThickness, backInset) {
+    var t = thickness;
+    return {
+      sides: { count: 2, length: outerH, width: outerD, thickness: t },
+      topBottom: { count: 2, length: outerW - 2 * t, width: outerD, thickness: t },
+      back: {
+        count: 1, length: outerW - 2 * t, width: outerH - 2 * t,
+        thickness: backThickness || t, insetFromBack: backInset || 0
+      },
+      innerWidth: outerW - 2 * t, innerHeight: outerH - 2 * t,
+      innerDepth: outerD - (backThickness || t) - (backInset || 0)
+    };
+  };
+  HR.drawer = function (openingW, openingH, openingD, materialThickness, slideClearanceEachSide, frontGap, frontOverlay) {
+    var t = materialThickness;
+    var clearance = slideClearanceEachSide === undefined ? 12.7 : slideClearanceEachSide;
+    var boxW = openingW - 2 * clearance;
+    var boxH = openingH - 30; /* Luft oben/unten, Faustregel */
+    return {
+      boxOuterWidth: boxW, boxOuterHeight: boxH, boxDepth: openingD - 20,
+      sides: { count: 2, length: openingD - 20, width: boxH, thickness: t },
+      frontBackInner: { count: 2, length: boxW - 2 * t, width: boxH - t, thickness: t },
+      bottom: { count: 1, length: boxW - 2 * t, width: openingD - 20 - 2 * t, thickness: Math.min(t, 10) },
+      innerWidth: boxW - 2 * t, innerDepth: openingD - 20 - 2 * t,
+      frontWidth: openingW + 2 * ((frontOverlay || 0) - (frontGap === undefined ? 2 : frontGap)),
+      frontHeight: openingH + 2 * ((frontOverlay || 0) - (frontGap === undefined ? 2 : frontGap)),
+      slideClearanceEachSide: clearance
+    };
+  };
+
+  /* ---------- Bohrungen & Schrauben ---------- */
+  HR.circleDivision = function (diameter, count, startAngleDeg) {
+    var r = diameter / 2, pts = [];
+    for (var k = 0; k < count; k++) {
+      var a = ((startAngleDeg || 0) + k * 360 / count) * D2R;
+      pts.push({ angle: (startAngleDeg || 0) + k * 360 / count, x: r * Math.cos(a), y: r * Math.sin(a) });
+    }
+    return {
+      radius: r, angleStep: 360 / count,
+      chordBetweenHoles: 2 * r * Math.sin(PI / count), points: pts
+    };
+  };
+  HR.countersink = function (screwDiameter, headDiameter, angleDeg) {
+    var t = (angleDeg || 90) / 2 * D2R;
+    return {
+      countersinkDiameter: headDiameter,
+      countersinkDepth: (headDiameter - screwDiameter) / 2 / Math.tan(t),
+      pilotHoleHardwood: screwDiameter * 0.7,
+      pilotHoleSoftwood: screwDiameter * 0.6,
+      clearanceHole: screwDiameter + 0.5
+    };
+  };
+  HR.screw = function (boardThickness, screwDiameter) {
+    return {
+      minLength: boardThickness * 2.5, maxLength: boardThickness * 3,
+      pilotHole: screwDiameter ? screwDiameter * 0.7 : null
+    };
+  };
+
+  /* ---------- Verleimen (ohne Pressdruck) ---------- */
+  HR.gluing = function (length, width, clampSpacing) {
+    var spacing = clampSpacing || 300;
+    var clamps = Math.max(2, Math.ceil(length / spacing) + 1);
+    var positions = [];
+    for (var k = 0; k < clamps; k++) positions.push(length * k / (clamps - 1));
+    return {
+      glueAreaMm2: length * width, clampCount: clamps,
+      clampSpacingActual: length / (clamps - 1), clampPositions: positions
+    };
+  };
+
+  /* ---------- Stückliste ---------- */
+  HR.partsTotals = function (parts, density, plateAreaM2, wastePercent) {
+    var area = 0, volume = 0, edge = 0, count = 0;
+    (parts || []).forEach(function (p) {
+      var n = p.count || 1;
+      count += n;
+      area += p.length * p.width * n;
+      volume += p.length * p.width * p.thickness * n;
+      edge += 2 * (p.length + p.width) * n;
+    });
+    var areaM2 = area / 1e6, volumeM3 = volume / 1e9;
+    var plates = null, platesExact = null;
+    if (plateAreaM2 > 0) {
+      platesExact = areaM2 * (1 + (wastePercent || 0) / 100) / plateAreaM2;
+      plates = Math.ceil(platesExact);
+    }
+    return {
+      count: count, areaMm2: area, areaM2: areaM2,
+      volumeMm3: volume, volumeM3: volumeM3,
+      weightKg: volumeM3 * (density || 0),
+      edgeMm: edge, edgeM: edge / 1000,
+      plates: plates, platesExact: platesExact
+    };
+  };
+
+  HR.woodTypes = [
+    { name: 'Fichte', density: 470 }, { name: 'Tanne', density: 450 },
+    { name: 'Kiefer', density: 520 }, { name: 'Lärche', density: 590 },
+    { name: 'Douglasie', density: 510 }, { name: 'Birke', density: 650 },
+    { name: 'Ahorn', density: 630 }, { name: 'Eiche', density: 690 },
+    { name: 'Buche', density: 720 }, { name: 'Esche', density: 690 },
+    { name: 'Nussbaum', density: 640 }, { name: 'Kirsche', density: 580 },
+    { name: 'Multiplex Birke', density: 680 }, { name: 'MDF', density: 750 },
+    { name: 'OSB', density: 600 }, { name: 'Spanplatte', density: 650 }
+  ];
+
+  /* ---------- Einstellungen & Zustand (Version 2, Migration aus v1) ---------- */
+  HR.defaultSettings = function () {
+    return {
+      kerf: 3,                 /* Schnittfuge / Sägeblattstärke */
+      planerAllowance: 2,      /* Hobelzugabe */
+      sandingAllowance: 0.5,   /* Schleifzugabe */
+      trimmingAllowance: 10,   /* Besäumzugabe */
+      standardThicknesses: [12, 15, 18, 19, 21, 24, 27, 30, 40],
+      theme: 'auto',           /* hell | dunkel | auto */
+      colorScheme: 'holz',     /* holz | gruen | blau | graphit */
+      fontSize: 'normal',      /* klein | normal | gross */
+      vibration: true,
+      wakeLock: true,
+      wastePercent: 10,
+      tools: [
+        { name: 'Kreissägeblatt', type: 'Sägeblatt', size: 3 },
+        { name: 'Nutfräser 8 mm', type: 'Fräser', size: 8 },
+        { name: 'Bündigfräser 12,7 mm', type: 'Fräser', size: 12.7 },
+        { name: 'Kopierring 17 mm', type: 'Kopierring', size: 17 }
+      ],
+      woodTypes: HR.woodTypes.map(function (w) { return { name: w.name, density: w.density }; })
+    };
+  };
+
+  function isObj(x) { return x && typeof x === 'object' && !Array.isArray(x); }
+  HR.mergeSettings = function (saved) {
+    var d = HR.defaultSettings();
+    if (!isObj(saved)) return d;
+    Object.keys(d).forEach(function (k) {
+      if (saved[k] !== undefined && saved[k] !== null) d[k] = saved[k];
+    });
+    return d;
+  };
+
+  HR.newId = function () {
+    return 'id-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8);
+  };
+
+  HR.defaultState = function () {
+    var project = {
+      id: HR.newId(), name: 'Mein erstes Projekt', createdAt: new Date().toISOString(),
+      parts: [], plateLength: 2500, plateWidth: 1250, woodName: 'Multiplex Birke'
+    };
+    return {
+      version: 2, settings: HR.defaultSettings(),
+      projects: [project], activeProjectId: project.id,
+      favorites: [], formulaFavorites: [], calcHistory: [], calcMemory: 0
+    };
+  };
+
+  /* Migration: v2-Zustand übernehmen; sonst v1-Stückliste in ein Projekt retten. */
+  HR.migrateState = function (raw, v1Parts) {
+    if (isObj(raw) && raw.version === 2 && Array.isArray(raw.projects)) {
+      var s = HR.defaultState();
+      s.settings = HR.mergeSettings(raw.settings);
+      s.projects = raw.projects;
+      s.activeProjectId = raw.activeProjectId || (s.projects[0] && s.projects[0].id);
+      s.favorites = Array.isArray(raw.favorites) ? raw.favorites : [];
+      s.formulaFavorites = Array.isArray(raw.formulaFavorites) ? raw.formulaFavorites : [];
+      s.calcHistory = Array.isArray(raw.calcHistory) ? raw.calcHistory : [];
+      s.calcMemory = typeof raw.calcMemory === 'number' ? raw.calcMemory : 0;
+      if (!s.projects.length) return HR.defaultState();
+      if (!s.projects.some(function (p) { return p.id === s.activeProjectId; })) s.activeProjectId = s.projects[0].id;
+      return s;
+    }
+    var state = HR.defaultState();
+    if (Array.isArray(v1Parts) && v1Parts.length) {
+      state.projects[0].name = 'Stückliste (aus Version 1)';
+      state.projects[0].parts = v1Parts.map(function (p) {
+        return {
+          id: HR.newId(), name: p.name || 'Teil',
+          length: p.length, width: p.width, thickness: p.thickness,
+          count: p.count || 1, material: p.material || '', note: p.note || ''
+        };
+      });
+    }
+    return state;
+  };
+
+  /* Backup: Datei-Export/-Import (Datenübertragung iPhone <-> Android) */
+  HR.serializeBackup = function (state) {
+    return JSON.stringify({
+      app: 'Holzrechner', backupVersion: 2, exportedAt: new Date().toISOString(), state: state
+    }, null, 2);
+  };
+  HR.parseBackup = function (text) {
+    var data = JSON.parse(text);
+    var raw = isObj(data) && data.state ? data.state : data;
+    if (!isObj(raw) || !Array.isArray(raw.projects)) throw new Error('Keine gültige Holzrechner-Sicherung');
+    return HR.migrateState(raw, null);
+  };
+
+  if (typeof module !== 'undefined' && module.exports) module.exports = HR;
+  root.HR = HR;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function fmt(n,d){if(n===null||n===undefined||!isFinite(n))return '–';return Number(n).toLocaleString('de-DE',{minimumFractionDigits:(d===undefined?2:d),maximumFractionDigits:(d===undefined?2:d)})}
+function mm(n){return fmt(n,2)+' mm'}
+function deg(n){return fmt(n,2)+'°'}
+function areaText(mm2){var f=HR.formatArea(mm2);return fmt(f.value,2)+' '+f.unit}
+function kg(n){return fmt(n,Math.abs(n)<1?3:2)+' kg'}
+
+/* ---------- Zustand ---------- */
+var LS_KEY='holzrechner_v2', LS_V1='holzrechner_stueckliste_v1';
+var state;
+try{
+  var raw=JSON.parse(localStorage.getItem(LS_KEY)||'null');
+  var v1=null; try{v1=JSON.parse(localStorage.getItem(LS_V1)||'null')}catch(e){}
+  state=HR.migrateState(raw,v1);
+}catch(e){ state=HR.defaultState(); }
+function save(){try{localStorage.setItem(LS_KEY,JSON.stringify(state))}catch(e){}}
+save();
+function settings(){return state.settings}
+function activeProject(){
+  var p=state.projects.filter(function(x){return x.id===state.activeProjectId})[0];
+  return p||state.projects[0];
+}
+function woodDensity(name){
+  var w=settings().woodTypes.filter(function(x){return x.name===name})[0];
+  return w?w.density:650;
+}
+
+/* ---------- Vibration & Wake Lock ---------- */
+function buzz(){ if(settings().vibration && navigator.vibrate){try{navigator.vibrate(12)}catch(e){}} }
+document.addEventListener('click',function(e){ if(e.target.closest('button')) buzz(); },true);
+var wakeLock=null;
+function applyWakeLock(){
+  if(window.AndroidBridge && AndroidBridge.setKeepScreenOn){
+    try{AndroidBridge.setKeepScreenOn(!!settings().wakeLock)}catch(e){}
+  }
+  if(settings().wakeLock && 'wakeLock' in navigator){
+    navigator.wakeLock.request('screen').then(function(w){wakeLock=w}).catch(function(){});
+  }else if(wakeLock){ wakeLock.release().catch(function(){}); wakeLock=null; }
+}
+document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='visible') applyWakeLock(); });
+
+/* ---------- Design ---------- */
+function applyDesign(){
+  var s=settings(), html=document.documentElement;
+  html.dataset.theme=s.theme; html.dataset.color=s.colorScheme; html.dataset.font=s.fontSize;
+  var meta=document.querySelector('meta[name="theme-color"]');
+  if(meta) meta.setAttribute('content', s.theme==='dunkel' ? '#1d1712' : '#6b4423');
+}
+
+/* ---------- Rechner-Registry ---------- */
+function woodOptions(){return settings().woodTypes.map(function(w){return w.name})}
+function parsePartsText(text,mode){
+  var out=[];
+  String(text||'').split('\n').forEach(function(line){
+    line=line.trim(); if(!line)return;
+    var c=line.split(';').map(function(x){return x.trim()});
+    function n(x){var v=parseFloat(String(x).replace(',','.'));return isNaN(v)?null:v}
+    if(mode==='1d'){
+      if(c.length>=2&&n(c[1]))out.push({name:c[0]||'Teil',length:n(c[1]),count:n(c[2])||1});
+    }else{
+      if(c.length>=3&&n(c[1])&&n(c[2]))out.push({name:c[0]||'Teil',length:n(c[1]),width:n(c[2]),count:n(c[3])||1,
+        grainFixed:/^(ja|fest|x|1)$/i.test(c[4]||'')});
+    }
+  });
+  return out;
+}
+function cutPlanSvg(result){
+  return result.plates.map(function(plate,pi){
+    var W=result.plateLength,H=result.plateWidth;
+    var rects=plate.placements.map(function(p,i){
+      var hue=(i*47)%360;
+      var label=(p.length>90&&p.width>45)?'<text x="'+(p.x+6)+'" y="'+(p.y+22)+'" font-size="26" fill="#2b1d10">'+esc(p.name)+' '+fmt(p.netLength,0)+'×'+fmt(p.netWidth,0)+(p.rotated?' ↻':'')+'</text>':'';
+      return '<rect x="'+p.x+'" y="'+p.y+'" width="'+p.length+'" height="'+p.width+'" fill="hsl('+hue+',55%,78%)" stroke="#6b4423" stroke-width="2"/>'+label;
+    }).join('');
+    return '<h3>Platte '+(pi+1)+'</h3><svg class="sheet" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Schnittplan Platte '+(pi+1)+'">'
+      +'<rect x="0" y="0" width="'+W+'" height="'+H+'" fill="#efe4d2" stroke="#6b4423" stroke-width="3"/>'+rects+'</svg>';
+  }).join('');
+}
+
+var TOOLS=[
+{id:'flaeche',title:'Fläche & Volumen',icon:'▦',group:'Grundlagen',desc:'Rechteck, Kreis, Dreieck, Trapez, Ring, Ellipse und mehr – mit Gewicht.',
+ keywords:'fläche volumen umfang gewicht kreis rechteck dreieck trapez ring ellipse vieleck sektor segment',
+ fields:[
+  {k:'form',label:'Form',type:'select',def:'rechteck',options:['rechteck','kreis','halbkreis','dreieck','trapez','parallelogramm','ring','ellipse','vieleck','kreissektor','kreissegment']},
+  {k:'a',label:'Maß a (mm) – Länge / Durchmesser / Grundseite / Seite',type:'number'},
+  {k:'b',label:'Maß b (mm) – Breite / Innendurchmesser / kurze Achse',type:'number'},
+  {k:'h',label:'Höhe h (mm, Dreieck/Trapez/Parallelogramm)',type:'number'},
+  {k:'c',label:'Maß c (mm, Trapez: parallele Seite)',type:'number'},
+  {k:'r',label:'Radius r (mm, Sektor/Segment)',type:'number'},
+  {k:'w',label:'Winkel (Grad, Sektor/Segment)',type:'number'},
+  {k:'n',label:'Eckenanzahl (Vieleck)',type:'number'},
+  {k:'dicke',label:'Dicke (mm, für Volumen/Gewicht)',type:'number'},
+  {k:'anzahl',label:'Anzahl',type:'number',def:1},
+  {k:'holz',label:'Holzart (für Gewicht)',type:'select',options:woodOptions,def:'Eiche'}],
+ compute:function(v){
+   var need={rechteck:['a','b'],kreis:['a'],halbkreis:['a'],dreieck:['a','h'],trapez:['a','c','h'],
+     parallelogramm:['a','h'],ring:['a','b'],ellipse:['a','b'],vieleck:['a','n'],kreissektor:['r','w'],kreissegment:['r','w']}[v.form];
+   for(var i=0;i<need.length;i++)if(v[need[i]]===null)return null;
+   var r=HR.area(v.form,v),anz=v.anzahl||1;
+   var rows=[['Fläche (1 Stück)',areaText(r.area),1]];
+   if(anz!==1)rows.push(['Fläche gesamt ('+fmt(anz,0)+' Stück)',areaText(r.area*anz)]);
+   if(r.perimeter!==null&&r.perimeter!==undefined)rows.push(['Umfang',mm(r.perimeter)]);
+   if(v.dicke){
+     var vol=r.area*v.dicke;
+     rows.push(['Volumen (1 Stück)',fmt(vol/1e6,2)+' Liter ('+fmt(vol,0)+' mm³)']);
+     rows.push(['Gewicht ca. (1 Stück, '+v.holz+')',kg(HR.weightKg(r.area,v.dicke,woodDensity(v.holz),1))]);
+     if(anz!==1)rows.push(['Gewicht gesamt ca.',kg(HR.weightKg(r.area,v.dicke,woodDensity(v.holz),anz))]);
+   }
+   return {rows:rows,steps:['Fläche wird in mm² gerechnet und je nach Größe in mm², cm² oder m² angezeigt.',
+     'Gewicht = Fläche × Dicke × Dichte der Holzart (Richtwert, Holzfeuchte beachten).']};
+ }},
+{id:'winkel',title:'Winkel, Gehrung & Diagonale',icon:'∠',group:'Grundlagen',desc:'Gehrungswinkel, Innenwinkel und Diagonalen zum Prüfen auf Rechtwinkligkeit.',
+ keywords:'winkel gehrung diagonale rechtwinklig ecken',
+ fields:[
+  {k:'ecken',label:'Anzahl Ecken (Rechteck = 4)',type:'number',def:4},
+  {k:'l',label:'Länge (mm, für Diagonale)',type:'number'},
+  {k:'b',label:'Breite (mm, für Diagonale)',type:'number'}],
+ compute:function(v){
+   if(!v.ecken||v.ecken<3)return null;
+   var m=HR.miter(v.ecken),rows=[
+     ['Gehrungs-Sägewinkel',deg(m.sawAngle),1],
+     ['Innenwinkel der Form',deg(m.interior)]];
+   if(v.l&&v.b){var d=HR.diagonal(v.l,v.b);
+     rows.push(['Diagonale',mm(d.diagonal)]);
+     rows.push(['Winkel zur Länge',deg(d.angle)]);
+     rows.push(['Winkel zur Breite',deg(90-d.angle)]);}
+   return {rows:rows,steps:['Sägewinkel = 180° ÷ Eckenanzahl. Beispiel Rechteck: 180° ÷ 4 = 45,00°.',
+     'Diagonale = √(Länge² + Breite²). Sind beide Diagonalen gleich lang, ist das Werkstück im Winkel.']};
+ }},
+{id:'segmentring',title:'Segmentring',icon:'◎',group:'Deko & Rund',desc:'Segmente für runde Schneidebretter und Deko-Ringe.',
+ keywords:'segmentring segment ring rund gehrung schneidebrett deko',
+ fields:[
+  {k:'aussen',label:'Außendurchmesser (mm)',type:'number'},
+  {k:'innen',label:'Innendurchmesser (mm)',type:'number'},
+  {k:'segmente',label:'Anzahl Segmente',type:'number',def:12},
+  {k:'fuge',label:'Schnittfuge einrechnen',type:'checkbox',def:true}],
+ compute:function(v,s){
+   if(!v.aussen||!v.innen||!v.segmente)return null;
+   var r=HR.segmentRing(v.aussen,v.innen,v.segmente,v.fuge?s.kerf:0);
+   return {rows:[
+     ['Gehrungswinkel je Schnitt',deg(r.miterAngle),1],
+     ['Segmentwinkel',deg(r.segmentAngle)],
+     ['Außenkante je Segment (Sehne)',mm(r.outerChord)],
+     ['Innenkante je Segment (Sehne)',mm(r.innerChord)],
+     ['Ringbreite (radial)',mm(r.ringWidth)],
+     ['Rohling je Segment (Länge × Breite)',mm(r.blankLength)+' × '+mm(r.blankWidth)],
+     ['Leistenlänge für alle Segmente',mm(r.stripLengthForAll)],
+     ['Ringfläche',areaText(r.ringArea)]],
+    steps:['Außenkante = Außendurchmesser × sin(180° ÷ Segmentanzahl).',
+     'Jedes Segment ist ein Trapez; die Rohling-Breite ist die Trapezhöhe.',
+     'Schnittfuge aus den Einstellungen ('+fmt(s.kerf,2)+' mm) ist in Rohling- und Leistenlänge eingerechnet.']};
+ }},
+{id:'kreis-bogen',title:'Kreis & Bogen',icon:'◠',group:'Deko & Rund',desc:'Radius, Durchmesser, Umfang, Sehne und Stichmaß.',
+ keywords:'kreis bogen radius durchmesser umfang sehne stichmaß segment sektor',
+ fields:[
+  {k:'modus',label:'Berechnung aus',type:'select',def:'radius',options:['radius','sehne']},
+  {k:'radius',label:'Radius (mm)',type:'number'},
+  {k:'winkel',label:'Mittelpunktswinkel (Grad)',type:'number',def:90},
+  {k:'sehne',label:'Sehnenlänge (mm)',type:'number'},
+  {k:'stich',label:'Stichmaß / Bogenhöhe (mm)',type:'number'}],
+ compute:function(v){
+   var r;
+   if(v.modus==='sehne'){ if(!v.sehne||!v.stich)return null; r=HR.arcFromChordSagitta(v.sehne,v.stich); }
+   else{ if(!v.radius||!v.winkel)return null; r=HR.circleArc(v.radius,v.winkel); }
+   return {rows:[
+     ['Radius',mm(r.radius),1],['Durchmesser',mm(r.diameter)],
+     ['Umfang (ganzer Kreis)',mm(r.circumference)],['Kreisfläche',areaText(r.circleArea)],
+     ['Bogenlänge',mm(r.arcLength)],['Sehnenlänge',mm(r.chord)],
+     ['Stichmaß (Bogenhöhe)',mm(r.sagitta)],
+     ['Sektorfläche',areaText(r.sectorArea)],['Segmentfläche',areaText(r.segmentArea)]],
+    steps:['Sehne = 2 × Radius × sin(Winkel ÷ 2). Stichmaß = Radius × (1 − cos(Winkel ÷ 2)).',
+     'Aus Sehne und Stichmaß: Radius = (Sehne² ÷ 4 + Stichmaß²) ÷ (2 × Stichmaß).']};
+ }},
+{id:'vieleck-stern',title:'Vieleck & Stern',icon:'⬠',group:'Deko & Rund',desc:'Vielecke und Sterne für Deko – Seiten, Fläche, Umkreis.',
+ keywords:'vieleck stern polygon deko muster',
+ fields:[
+  {k:'modus',label:'Form',type:'select',def:'vieleck',options:['vieleck','stern']},
+  {k:'ecken',label:'Ecken / Sternspitzen',type:'number',def:6},
+  {k:'seite',label:'Seitenlänge (mm, Vieleck)',type:'number'},
+  {k:'durchmesser',label:'Umkreisdurchmesser (mm, alternativ zum Vieleck)',type:'number'},
+  {k:'aussenR',label:'Außenradius Stern (mm)',type:'number'},
+  {k:'innenR',label:'Innenradius Stern (mm)',type:'number'}],
+ compute:function(v){
+   if(v.modus==='stern'){
+     if(!v.ecken||!v.aussenR||!v.innenR)return null;
+     var st=HR.star(v.ecken,v.aussenR,v.innenR);
+     return {rows:[['Fläche',areaText(st.area),1],['Umfang',mm(st.perimeter)],
+       ['Außendurchmesser',mm(st.outerDiameter)],['Innendurchmesser',mm(st.innerDiameter)],
+       ['Winkelschritt je Punkt',deg(st.pointStepAngle)]],
+      steps:['Der Stern wird als Vieleck mit abwechselndem Außen- und Innenradius gerechnet.']};
+   }
+   if(!v.ecken||v.ecken<3)return null;
+   var side=v.seite||(v.durchmesser?HR.polygonSideFromDiameter(v.ecken,v.durchmesser):null);
+   if(!side)return null;
+   var p=HR.polygon(v.ecken,side);
+   return {rows:[['Seitenlänge',mm(p.side),1],['Umfang',mm(p.perimeter)],['Fläche',areaText(p.area)],
+     ['Umkreisdurchmesser',mm(p.circumdiameter)],['Inkreisdurchmesser',mm(p.incircleDiameter)],
+     ['Innenwinkel',deg(p.interiorAngle)],['Gehrungswinkel',deg(p.miterAngle)]],
+    steps:['Seitenlänge aus Umkreis: Durchmesser × sin(180° ÷ Eckenanzahl).']};
+ }},
+{id:'aufteilung',title:'Aufteilung: Latten & Löcher',icon:'☰',group:'Grundlagen',desc:'Gleichmäßige Latten, Bohrlochreihen und Muster-Abstände.',
+ keywords:'aufteilung latten bohrlöcher lochreihe abstand muster',
+ fields:[
+  {k:'art',label:'Art',type:'select',def:'latten',options:['latten','loecher']},
+  {k:'l',label:'Gesamtlänge (mm)',type:'number'},
+  {k:'n',label:'Anzahl',type:'number'},
+  {k:'b',label:'Lattenbreite (mm)',type:'number'},
+  {k:'r',label:'Randabstand zur Lochmitte (mm)',type:'number'}],
+ compute:function(v){
+   if(!v.l||!v.n)return null;
+   if(v.art==='latten'){
+     if(v.b===null)return null;
+     var s=HR.slats(v.l,v.n,v.b);
+     if(s.gap<0)return {error:'Latten sind zusammen breiter als die Gesamtlänge.'};
+     return {rows:[['Fugenbreite (alle gleich, inkl. Ränder)',mm(s.gap),1],
+       ['Latten-Anfangskanten ab links',s.starts.map(function(x){return fmt(x,2)}).join(' · ')+' mm']],
+      steps:['Fuge = (Gesamtlänge − Anzahl × Lattenbreite) ÷ (Anzahl + 1).']};
+   }
+   if(v.r===null)return null;
+   var h=HR.holes(v.l,v.n,v.r);
+   var rows=[];
+   if(h.spacing!==null)rows.push(['Lochabstand (Mitte zu Mitte)',mm(h.spacing),1]);
+   rows.push(['Lochmitten ab links',h.positions.map(function(x){return fmt(x,2)}).join(' · ')+' mm']);
+   return {rows:rows,steps:['Abstand = (Länge − 2 × Randabstand) ÷ (Anzahl − 1).']};
+ }},
+
+{id:'kreissaege',title:'Kreissäge',icon:'🪚',group:'Maschinen',desc:'Parallelanschlag, Schnittfuge und Gehrungsschnitte.',
+ keywords:'kreissäge parallelanschlag schnittfuge sägeblatt gehrung anschlag',
+ fields:[
+  {k:'soll',label:'Sollbreite des Werkstücks (mm)',type:'number'},
+  {k:'breite',label:'Werkstückbreite für Gehrung (mm)',type:'number'},
+  {k:'winkel',label:'Gehrungswinkel (Grad)',type:'number',def:45}],
+ compute:function(v,s){
+   var rows=[];
+   if(v.soll){var f=HR.fenceSetting(v.soll,s.kerf);
+     rows.push(['Parallelanschlag bis Blattseite (Anschlagseite)',mm(f.fenceToBladeNearSide),1]);
+     rows.push(['Anschlag bis Blattmitte',mm(f.fenceToBladeCenter)]);
+     rows.push(['Verschnitt/Abfall beginnt bei',mm(f.offcutStartsAt)]);}
+   if(v.breite&&v.winkel){var m=HR.sawMiterCut(v.breite,v.winkel,s.kerf);
+     rows.push(['Gehrung: Längenunterschied lang/kurz',mm(m.lengthDifference)]);
+     rows.push(['Gehrung: Schnittlänge durchs Werkstück',mm(m.cutLength)]);
+     rows.push(['Schnittfuge entlang des Schnitts',mm(m.kerfAlongCut)]);}
+   if(!rows.length)return null;
+   return {rows:rows,steps:['Schnittfuge aus den Einstellungen: '+fmt(s.kerf,2)+' mm.',
+     'Die Maßskala der Säge zeigt meist zur Anschlagseite des Blatts – im Zweifel Probeschnitt machen und messen.',
+     'Längenunterschied bei Gehrung = Breite × tan(Winkel).']};
+ }},
+{id:'oberfraese',title:'Oberfräse',icon:'🌀',group:'Maschinen',desc:'Schablonen-Offset, Kopierring, Nut/Tasche, Kreisschablone – ohne Drehzahl.',
+ keywords:'oberfräse fräser kopierring schablone offset nut tasche kreis falz',
+ fields:[
+  {k:'modus',label:'Berechnung',type:'select',def:'schablone',options:['schablone','bahnen','tiefe','kreis']},
+  {k:'fertig',label:'Fertigmaß / Zielbreite / Tiefe / Durchmesser (mm)',type:'number'},
+  {k:'fraeser',label:'Fräserdurchmesser (mm)',type:'number'},
+  {k:'ring',label:'Kopierring-Außendurchmesser (mm)',type:'number'},
+  {k:'seite',label:'Schablone führt',type:'select',def:'aussen',options:['aussen','innen']},
+  {k:'schritt',label:'Seitliche Zustellung je Bahn (% vom Fräser)',type:'number',def:50},
+  {k:'maxTiefe',label:'Max. Tiefe je Durchgang (mm)',type:'number',def:5}],
+ compute:function(v){
+   if(!v.fertig)return null;
+   if(v.modus==='schablone'){
+     if(!v.fraeser||!v.ring)return null;
+     var t=HR.routerTemplate(v.fertig,v.fraeser,v.ring,v.seite);
+     return {rows:[['Schablonen-Offset je Seite',mm(t.offset),1],['Schablonenmaß',mm(t.templateSize)],['Fertigmaß',mm(t.finishedSize)]],
+      steps:['Offset = (Kopierring − Fräser) ÷ 2. Außenführung: Schablone um 2 × Offset größer, Innenführung (Tasche/Ausschnitt): kleiner.']};
+   }
+   if(v.modus==='bahnen'){
+     if(!v.fraeser)return null;
+     var p=HR.routerPasses(v.fertig,v.fraeser,v.schritt||50);
+     return {rows:[['Anzahl Fräsbahnen',fmt(p.passes,0),1],['Seitlicher Versatz je Bahn',mm(p.stepover)],
+       ['Fräsermitten ab Kante',p.positions.map(function(x){return fmt(x,2)}).join(' · ')+' mm']],
+      steps:['Erste Bahn fräst die Fräserbreite, jede weitere Bahn rückt um die Zustellung weiter.']};
+   }
+   if(v.modus==='tiefe'){
+     var d=HR.routerDepthPasses(v.fertig,v.maxTiefe||5);
+     return {rows:[['Durchgänge',fmt(d.passes,0),1],['Tiefe je Durchgang',mm(d.depthPerPass)]],
+      steps:['Gesamttiefe gleichmäßig auf die Durchgänge verteilen, letzter Durchgang fein zustellen.']};
+   }
+   if(!v.fraeser)return null;
+   var c=HR.routerCircleJig(v.fertig,v.fraeser,v.seite);
+   return {rows:[['Abstand Drehpunkt bis Fräsermitte',mm(c.centerDistance),1],['Zieldurchmesser',mm(c.desiredDiameter)]],
+    steps:['Außenkreis: Drehpunkt-Abstand = Radius − Fräserradius. Loch/Innenkreis: Radius + Fräserradius.']};
+ }},
+{id:'tischfraese',title:'Tischfräse',icon:'⚙️',group:'Maschinen',desc:'Anschlagmaße, Falz, Nut und Profil – ohne Drehzahl.',
+ keywords:'tischfräse anschlag falz nut profil werkzeug',
+ fields:[
+  {k:'modus',label:'Berechnung',type:'select',def:'nut',options:['nut','falz','profil']},
+  {k:'breite',label:'Brettbreite (mm)',type:'number'},
+  {k:'dicke',label:'Brettdicke (mm)',type:'number'},
+  {k:'nutB',label:'Nut-/Falzbreite (mm)',type:'number'},
+  {k:'nutT',label:'Nut-/Falz-/Profiltiefe (mm)',type:'number'},
+  {k:'abstand',label:'Nutabstand von der Kante (mm)',type:'number'},
+  {k:'werkzeug',label:'Werkzeugdurchmesser (mm)',type:'number'},
+  {k:'maxPass',label:'Max. Zustellung je Durchgang (mm)',type:'number',def:3}],
+ compute:function(v){
+   if(v.modus==='nut'){
+     if(!v.breite||!v.dicke||!v.nutB||v.nutT===null||v.abstand===null)return null;
+     var g=HR.tableRouterGroove(v.breite,v.dicke,v.nutB,v.nutT,v.abstand);
+     return {rows:[['Anschlag bis Werkzeugkante (Anschlagseite)',mm(g.fenceToCutterNearEdge),1],
+       ['Anschlag bis Werkzeugmitte',mm(g.fenceToCutterCenter)],
+       ['Restwand zur anderen Kante',mm(g.remainingWall)],
+       ['Restdicke unter der Nut',mm(g.remainingThickness)]],
+      steps:['Anschlagmaß immer von der Bezugskante des Werkstücks aus denken und mit Probestück prüfen.']};
+   }
+   if(v.modus==='falz'){
+     if(!v.dicke||!v.nutB||v.nutT===null)return null;
+     var r=HR.tableRouterRabbet(v.dicke,v.nutB,v.nutT,v.werkzeug||0);
+     var rows=[['Werkzeug steht über Anschlag vor',mm(r.cutterExposure),1],['Restdicke',mm(r.remainingThickness)]];
+     if(v.werkzeug)rows.push(['Max. Falzbreite mit diesem Werkzeug (ca.)',mm(r.maxRabbetWidthWithCutter)]);
+     return {rows:rows,steps:['Falzbreite = wie weit das Werkzeug aus dem Anschlag heraussteht; Falztiefe = Werkzeughöhe über dem Tisch.']};
+   }
+   if(v.nutT===null)return null;
+   var p=HR.tableRouterProfile(v.dicke||0,v.nutT,v.maxPass||3);
+   return {rows:[['Durchgänge',fmt(p.passes,0),1],
+     ['Zustellung je Durchgang (kumuliert)',p.steps.map(function(x){return fmt(x,2)}).join(' · ')+' mm'],
+     ['Restdicke an dünnster Stelle',v.dicke?mm(p.remainingThickness):'–']],
+    steps:['Profil in mehreren Durchgängen zustellen, letzter Durchgang nur noch fein abnehmen.']};
+ }},
+{id:'zuschnitt',title:'Zuschnitt & Verschnitt',icon:'📐',group:'Zuschnitt',desc:'Optimierung 1D aus Leisten und 2D aus der Platte, mit Schnittplan und Maserung.',
+ keywords:'zuschnitt verschnitt platte leiste optimierung schnittplan maserung',
+ fields:[
+  {k:'modus',label:'Art',type:'select',def:'2d',options:['2d','1d']},
+  {k:'platteL',label:'Platten-/Leistenlänge (mm, frei eingeben)',type:'number'},
+  {k:'platteB',label:'Plattenbreite (mm, nur 2D)',type:'number'},
+  {k:'ausProjekt',label:'Teile aus aktivem Projekt übernehmen',type:'checkbox',def:true},
+  {k:'teile',label:'Oder Teile hier eintragen – 2D: Name;Länge;Breite;Anzahl;Maserung fest ja/nein · 1D: Name;Länge;Anzahl (eine Zeile je Teil)',type:'textarea'},
+  {k:'zugaben',label:'Zugaben aus Einstellungen einrechnen (Hobeln/Schleifen/Besäumen)',type:'checkbox',def:false}],
+ compute:function(v,s){
+   if(!v.platteL)return null;
+   var allowL=v.zugaben?(s.planerAllowance+s.sandingAllowance+s.trimmingAllowance):0;
+   var allowW=v.zugaben?(s.planerAllowance+s.sandingAllowance):0;
+   var proj=activeProject();
+   if(v.modus==='1d'){
+     var pieces=v.ausProjekt?proj.parts.map(function(p){return{name:p.name,length:p.length,count:p.count}}):parsePartsText(v.teile,'1d');
+     if(!pieces.length)return {error:'Keine Teile – Projekt ist leer oder Liste fehlt.'};
+     var r1=HR.cut1d(v.platteL,pieces,s.kerf,allowL);
+     var rows1=[['Benötigte Leisten/Bretter',fmt(r1.stockCount,0),1],
+       ['Verschnitt',fmt(r1.wastePercent,2)+' % ('+mm(r1.wasteLength)+' Länge)']];
+     r1.bins.forEach(function(bin,i){
+       rows1.push(['Leiste '+(i+1),bin.pieces.map(function(p){return p.name+' '+fmt(p.netLength,0)}).join(' + ')+' · Rest '+fmt(bin.rest,2)+' mm']);
+     });
+     if(r1.unplaced.length)rows1.push(['Passt nicht auf die Leiste',r1.unplaced.map(function(p){return p.name+' '+fmt(p.netLength,0)}).join(', ')]);
+     return {rows:rows1,steps:['Schnittfuge '+fmt(s.kerf,2)+' mm aus den Einstellungen wird zwischen den Stücken eingerechnet.',
+       'Die Teile werden der Länge nach absteigend auf die Leisten verteilt (gute Näherung, kein mathematisches Optimum).']};
+   }
+   if(!v.platteB)return null;
+   var parts=v.ausProjekt?proj.parts.map(function(p){return{name:p.name,length:p.length,width:p.width,count:p.count,grainFixed:false}}):parsePartsText(v.teile,'2d');
+   if(!parts.length)return {error:'Keine Teile – Projekt ist leer oder Liste fehlt.'};
+   var r2=HR.cut2d(v.platteL,v.platteB,parts,s.kerf,allowL,allowW);
+   var rows2=[['Benötigte Platten',fmt(r2.plateCount,0),1],
+     ['Verschnitt',fmt(r2.wastePercent,2)+' % ('+areaText(r2.wasteAreaMm2)+')'],
+     ['Teilefläche netto',areaText(r2.netAreaMm2)]];
+   if(r2.unplaced.length)rows2.push(['Passt nicht auf die Platte',r2.unplaced.map(function(p){return p.name}).join(', ')]);
+   return {rows:rows2,svg:cutPlanSvg(r2),
+    steps:['Teile mit „Maserung fest: ja“ werden nicht gedreht; alle anderen dürfen gedreht werden.',
+     'Schnittfuge '+fmt(s.kerf,2)+' mm wird zwischen den Teilen eingerechnet. Der Schnittplan ist eine gute Näherung (Guillotine-Schnitte).',
+     'Verschnittfläche wird je nach Größe in mm², cm² oder m² angezeigt.']};
+ }},
+{id:'schneidebrett',title:'Schneidebrett',icon:'🔪',group:'Schneidebrett',desc:'Leisten, Verleimung, Stirnholz, Saft-/Griffrille, Fase und Eckenradius.',
+ keywords:'schneidebrett leisten verleimen stirnholz endgrain saftrille griffrille fase eckenradius',
+ fields:[
+  {k:'modus',label:'Berechnung',type:'select',def:'leisten',options:['leisten','endgrain','rille','fase']},
+  {k:'zielB',label:'Zielbreite / Brettbreite (mm)',type:'number'},
+  {k:'laenge',label:'Brettlänge / verleimte Länge (mm)',type:'number'},
+  {k:'leistenB',label:'Leistenbreite (mm)',type:'number'},
+  {k:'leistenN',label:'Oder Leistenanzahl',type:'number'},
+  {k:'dicke',label:'Dicke / Scheibendicke (mm)',type:'number'},
+  {k:'holz',label:'Holzart (für Gewicht)',type:'select',options:woodOptions,def:'Buche'},
+  {k:'abstand',label:'Rillenabstand vom Rand (mm)',type:'number',def:20},
+  {k:'rillenB',label:'Rillenbreite / Fräser (mm)',type:'number',def:12},
+  {k:'rillenT',label:'Rillentiefe (mm)',type:'number',def:4},
+  {k:'faseB',label:'Fasenbreite (mm)',type:'number'},
+  {k:'radius',label:'Eckenradius (mm)',type:'number'}],
+ compute:function(v,s){
+   if(v.modus==='leisten'){
+     if(!v.zielB||!v.laenge||(!v.leistenB&&!v.leistenN))return null;
+     var b=HR.boardStrips(v.zielB,v.leistenB,v.leistenN,v.laenge,v.dicke||0,woodDensity(v.holz));
+     var rows=[['Leistenanzahl',fmt(b.count,0),1],['Leistengröße (Breite je Leiste)',mm(b.stripWidth)],
+       ['Verleimte Breite',mm(b.actualWidth)],['Abzuschneidendes Übermaß',mm(b.trimAmount)],
+       ['Leimfugen',fmt(b.glueJoints,0)+' Stück, gesamt '+mm(b.glueLengthTotal)],
+       ['Brettfläche',areaText(b.areaMm2)]];
+     if(v.dicke)rows.push(['Gewicht ca. ('+v.holz+')',kg(b.weightKg)]);
+     return {rows:rows,steps:['Leistenanzahl = Zielbreite ÷ Leistenbreite, aufgerundet. Danach auf Zielbreite besäumen.',
+       'Oder umgekehrt: Leistengröße = Zielbreite ÷ gewünschte Leistenanzahl.']};
+   }
+   if(v.modus==='endgrain'){
+     if(!v.laenge||!v.zielB||!v.dicke)return null;
+     var e=HR.endgrain(v.laenge,v.zielB,v.dicke,s.kerf,v.dicke);
+     return {rows:[['Scheiben aus der verleimten Platte',fmt(e.slices,0),1],
+       ['Verbrauchte Länge inkl. Schnittfugen',mm(e.usedLength)],['Restlänge',mm(e.restLength)],
+       ['Endmaß nach Drehen/Verleimen',mm(e.finalLength)+' × '+mm(e.finalWidth)],
+       ['Leimfugen',fmt(e.glueJoints,0)]],
+      steps:['Scheibenzahl = (Länge + Schnittfuge) ÷ (Scheibendicke + Schnittfuge), abgerundet.',
+       'Schnittfuge aus den Einstellungen: '+fmt(s.kerf,2)+' mm.']};
+   }
+   if(v.modus==='rille'){
+     if(!v.laenge||!v.zielB)return null;
+     var g=HR.juiceGroove(v.laenge,v.zielB,v.abstand||20,v.rillenB||12,v.rillenT||4,v.rillenB||12);
+     return {rows:[['Rillenweg (Außenmaß der Rille)',mm(g.pathLength)+' × '+mm(g.pathWidth),1],
+       ['Fräsweg-Länge gesamt',mm(g.pathPerimeter)],
+       ['Rillenmitte ab Rand',mm(g.centerlineInset)],
+       ['Schablonen-Innenmaß (ca.)',mm(g.templateInnerLength)+' × '+mm(g.templateInnerWidth)]],
+      steps:['Rille läuft mit gleichmäßigem Abstand zum Rand; Ecken werden mit dem Fräserradius rund.']};
+   }
+   var rows2=[];
+   if(v.faseB&&v.dicke){var c=HR.chamfer(v.dicke,v.faseB,45);
+     rows2.push(['Fasentiefe bei 45°',mm(c.chamferDepth),1]);
+     rows2.push(['Fasenfläche (Breite der Schräge)',mm(c.chamferFaceWidth)]);
+     rows2.push(['Restdicke',mm(c.remainingThickness)]);}
+   if(v.radius){var cr=HR.cornerRadius(v.radius);
+     rows2.push(['Eckenradius: Bogenlänge je Ecke',mm(cr.arcLength)]);
+     rows2.push(['Abgetragene Fläche je Ecke',areaText(cr.removedAreaMm2)]);
+     rows2.push(['Kreismitte Abstand zu beiden Kanten',mm(cr.centerInset)]);}
+   if(!rows2.length)return null;
+   return {rows:rows2,steps:['Bei 45°-Fase sind Fasenbreite und Fasentiefe gleich groß.']};
+ }},
+
+{id:'verbindungen',title:'Verbindungen',icon:'🧩',group:'Konstruktion',desc:'Schlitz/Zapfen, Zinken, Dübel, Lamello, Nut/Feder, Überblattung, Gehrung.',
+ keywords:'verbindung zapfen schlitz zinken dübel lamello nut feder überblattung gehrung',
+ fields:[
+  {k:'art',label:'Verbindung',type:'select',def:'zapfen',options:['zapfen','zinken','duebel','lamello','nut-feder','ueberblattung','gehrung']},
+  {k:'dicke',label:'Holzdicke (mm)',type:'number'},
+  {k:'laenge',label:'Zapfenlänge / Verbindungslänge / Überlappung (mm)',type:'number'},
+  {k:'breite',label:'Brettbreite (mm, Zinken)',type:'number'},
+  {k:'anzahl',label:'Anzahl Zinken / Dübel',type:'number',def:4},
+  {k:'rand',label:'Randabstand erster Dübel (mm)',type:'number',def:30},
+  {k:'holzart',label:'Holzart für Zinken-Verhältnis',type:'select',def:'weich',options:['weich','hart']}],
+ compute:function(v){
+   if(!v.dicke)return null;
+   var J=HR.joints;
+   if(v.art==='zapfen'){
+     if(!v.laenge)return null;
+     var t=J.tenon(v.dicke,v.laenge);
+     return {rows:[['Zapfendicke (⅓ der Holzdicke)',mm(t.tenonThickness),1],
+       ['Wange je Seite',mm(t.cheekEachSide)],['Schlitzbreite',mm(t.mortiseWidth)],
+       ['Schlitztiefe (Zapfenlänge + 2,00 mm Luft)',mm(t.mortiseDepth)]],
+      steps:['Faustregel: Zapfendicke ≈ ein Drittel der Holzdicke, Wangen gleich stark.']};
+   }
+   if(v.art==='zinken'){
+     if(!v.breite||!v.anzahl)return null;
+     var ratio=v.holzart==='hart'?8:6;
+     var d=J.dovetail(v.dicke,v.breite,v.anzahl,ratio);
+     return {rows:[['Zinkenwinkel (1:'+ratio+')',deg(d.angle),1],
+       ['Teilung je Zinken',mm(d.pitch)],
+       ['Zinken breit (außen)',mm(d.tailWideEnd)],['Zinken schmal (innen)',mm(d.tailNarrowEnd)],
+       ['Pinbreite (ca.)',mm(d.pinWidth)],['Zinkentiefe = Holzdicke',mm(d.depth)]],
+      steps:['Faustregel: 1:6 für Weichholz, 1:8 für Hartholz. Winkel = arctan(1 ÷ Verhältnis).']};
+   }
+   if(v.art==='duebel'){
+     if(!v.laenge||!v.anzahl)return null;
+     var du=J.dowel(v.dicke,v.laenge,v.anzahl,v.rand||30);
+     return {rows:[['Dübel-Durchmesser (ca. ⅓ Dicke)',mm(du.dowelDiameter),1],
+       ['Dübel-Länge',mm(du.dowelLength)],['Bohrtiefe je Seite',mm(du.holeDepthEachSide)],
+       ['Dübelpositionen ab Kante',du.positions.map(function(x){return fmt(x,2)}).join(' · ')+' mm']],
+      steps:['Dübel sitzen mittig in der Holzdicke; Bohrtiefe je Seite = halbe Dübellänge.']};
+   }
+   if(v.art==='lamello'){
+     var l=J.lamello(v.dicke);
+     return {rows:[['Lamello-Größe',l.size,1],['Maße (Länge × Breite × Dicke)',mm(l.length)+' × '+mm(l.width)+' × '+mm(l.slotThickness)],
+       ['Frästiefe je Seite (ca.)',mm(l.slotDepth)]],
+      steps:['Größe nach Holzdicke: unter 15 mm Nr. 0, unter 19 mm Nr. 10, sonst Nr. 20.']};
+   }
+   if(v.art==='nut-feder'){
+     if(!v.laenge)return null;
+     var tg=J.tongueGroove(v.dicke,v.laenge);
+     return {rows:[['Federdicke (⅓ der Holzdicke)',mm(tg.tongueThickness),1],
+       ['Wange je Seite',mm(tg.cheekEachSide)],
+       ['Nutbreite (mit 0,20 mm Luft)',mm(tg.grooveWidth)],['Nuttiefe',mm(tg.grooveDepth)]],
+      steps:['Feder etwas kürzer als Nuttiefe lassen, damit die Fuge dicht schließt.']};
+   }
+   if(v.art==='ueberblattung'){
+     var lap=J.lapJoint(v.dicke,v.dicke,v.laenge||0);
+     return {rows:[['Abtrag je Teil (halbe Dicke)',mm(lap.cutDepthA),1],
+       ['Restdicke je Teil',mm(lap.remainingA)],
+       ['Leimfläche (ca.)',areaText(lap.glueAreaMm2)]],
+      steps:['Beide Teile werden auf halbe Dicke ausgeklinkt und überlappt verleimt.']};
+   }
+   var m=HR.miter(4);
+   return {rows:[['Gehrungswinkel Rechteck',deg(m.sawAngle),1],['Innenwinkel',deg(m.interior)]],
+    steps:['Für andere Eckenanzahlen den Rechner „Winkel, Gehrung & Diagonale“ nutzen.']};
+ }},
+{id:'korpus',title:'Korpus & Schubladen',icon:'🗄️',group:'Konstruktion',desc:'Seiten, Boden, Rückwand, Front und Luftmaße.',
+ keywords:'korpus schublade schrank seiten boden rückwand front auszug',
+ fields:[
+  {k:'art',label:'Berechnung',type:'select',def:'korpus',options:['korpus','schublade']},
+  {k:'b',label:'Außen-/Öffnungsbreite (mm)',type:'number'},
+  {k:'h',label:'Außen-/Öffnungshöhe (mm)',type:'number'},
+  {k:'t',label:'Außen-/Öffnungstiefe (mm)',type:'number'},
+  {k:'dicke',label:'Materialdicke (mm)',type:'number',def:19},
+  {k:'rueck',label:'Rückwanddicke (mm, Korpus)',type:'number',def:8},
+  {k:'luft',label:'Auszug-Luft je Seite (mm, Schublade)',type:'number',def:12.7},
+  {k:'fuge',label:'Front-Fuge je Seite (mm, Schublade)',type:'number',def:2},
+  {k:'ueberstand',label:'Front-Überstand je Seite (mm, Schublade)',type:'number',def:0}],
+ compute:function(v){
+   if(!v.b||!v.h||!v.t||!v.dicke)return null;
+   function part(p){return fmt(p.count,0)+'× '+mm(p.length)+' × '+mm(p.width)+' × '+mm(p.thickness)}
+   if(v.art==='korpus'){
+     var c=HR.carcass(v.b,v.h,v.t,v.dicke,v.rueck||v.dicke,0);
+     return {rows:[['Seiten',part(c.sides),1],['Deckel/Boden (zwischen den Seiten)',part(c.topBottom)],
+       ['Rückwand',part(c.back)],
+       ['Innenmaß',mm(c.innerWidth)+' × '+mm(c.innerHeight)+' × '+mm(c.innerDepth)+' (B×H×T)']],
+      steps:['Seiten laufen durch, Deckel und Boden sitzen dazwischen. Rückwand zwischen den Seiten eingerechnet.']};
+   }
+   var d=HR.drawer(v.b,v.h,v.t,v.dicke,v.luft,v.fuge,v.ueberstand);
+   return {rows:[['Schubladenkasten außen',mm(d.boxOuterWidth)+' × '+mm(d.boxOuterHeight)+' × '+mm(d.boxDepth)+' (B×H×T)',1],
+     ['Seiten',part(d.sides)],['Vorder-/Rückstück innen',part(d.frontBackInner)],
+     ['Boden',part(d.bottom)],
+     ['Innenmaß Kasten',mm(d.innerWidth)+' × '+mm(d.innerDepth)+' (B×T)'],
+     ['Frontmaß',mm(d.frontWidth)+' × '+mm(d.frontHeight)]],
+    steps:['Auszug-Luft je Seite aus der Eingabe (Kugelauszüge meist 12,70 mm). Kastenhöhe = Öffnungshöhe − 30,00 mm Luft.']};
+ }},
+{id:'bohrungen',title:'Bohrungen & Schrauben',icon:'🕳️',group:'Konstruktion',desc:'Lochreihen, Kreisteilung, Senkung, Schraubenlänge und Vorbohren.',
+ keywords:'bohrung lochreihe kreisteilung senkung schraube vorbohren dübel',
+ fields:[
+  {k:'art',label:'Berechnung',type:'select',def:'reihe',options:['reihe','kreis','senkung','schraube']},
+  {k:'l',label:'Länge / Teilkreisdurchmesser (mm)',type:'number'},
+  {k:'n',label:'Anzahl Löcher',type:'number'},
+  {k:'rand',label:'Randabstand zur Lochmitte (mm)',type:'number',def:50},
+  {k:'schraube',label:'Schraubendurchmesser (mm)',type:'number'},
+  {k:'kopf',label:'Schraubenkopf-Durchmesser (mm)',type:'number'},
+  {k:'dicke',label:'Brettdicke (mm, Schraubenlänge)',type:'number'}],
+ compute:function(v){
+   if(v.art==='reihe'){
+     if(!v.l||!v.n)return null;
+     var h=HR.holes(v.l,v.n,v.rand||0);
+     var rows=[];
+     if(h.spacing!==null)rows.push(['Lochabstand (Mitte zu Mitte)',mm(h.spacing),1]);
+     rows.push(['Lochmitten ab Kante',h.positions.map(function(x){return fmt(x,2)}).join(' · ')+' mm']);
+     return {rows:rows,steps:['Abstand = (Länge − 2 × Randabstand) ÷ (Anzahl − 1).']};
+   }
+   if(v.art==='kreis'){
+     if(!v.l||!v.n)return null;
+     var c=HR.circleDivision(v.l,v.n,0);
+     return {rows:[['Winkelschritt',deg(c.angleStep),1],
+       ['Abstand benachbarter Löcher (Sehne)',mm(c.chordBetweenHoles)],
+       ['Positionen (x/y ab Mitte)',c.points.map(function(p){return fmt(p.x,1)+'/'+fmt(p.y,1)}).join(' · ')]],
+      steps:['Löcher gleichmäßig auf dem Teilkreis; x/y helfen beim Anreißen ab der Mitte.']};
+   }
+   if(v.art==='senkung'){
+     if(!v.schraube||!v.kopf)return null;
+     var s=HR.countersink(v.schraube,v.kopf,90);
+     return {rows:[['Senkdurchmesser',mm(s.countersinkDiameter),1],
+       ['Senktiefe bei 90°',mm(s.countersinkDepth)],
+       ['Vorbohren Hartholz (ca.)',mm(s.pilotHoleHardwood)],
+       ['Vorbohren Weichholz (ca.)',mm(s.pilotHoleSoftwood)],
+       ['Durchgangsloch',mm(s.clearanceHole)]],
+      steps:['Senktiefe = (Kopfdurchmesser − Schraubendurchmesser) ÷ 2 bei 90°-Senker.']};
+   }
+   if(!v.dicke)return null;
+   var sc=HR.screw(v.dicke,v.schraube);
+   var rows2=[['Empfohlene Schraubenlänge',mm(sc.minLength)+' bis '+mm(sc.maxLength),1]];
+   if(sc.pilotHole)rows2.push(['Vorbohren Hartholz (ca.)',mm(sc.pilotHole)]);
+   return {rows:rows2,steps:['Faustregel: Schraubenlänge ≈ 2,5- bis 3-mal die Dicke des durchzuschraubenden Bretts.']};
+ }},
+{id:'verleimen',title:'Verleimen',icon:'🗜️',group:'Konstruktion',desc:'Leimfläche und Zwingenanzahl/-abstand.',
+ keywords:'verleimen leimfläche zwingen klemmen',
+ fields:[
+  {k:'l',label:'Leimfugenlänge (mm)',type:'number'},
+  {k:'b',label:'Leimfugenbreite (mm)',type:'number'},
+  {k:'abstand',label:'Max. Zwingenabstand (mm)',type:'number',def:300}],
+ compute:function(v){
+   if(!v.l||!v.b)return null;
+   var g=HR.gluing(v.l,v.b,v.abstand||300);
+   return {rows:[['Leimfläche',areaText(g.glueAreaMm2),1],
+     ['Zwingenanzahl (mindestens)',fmt(g.clampCount,0)],
+     ['Tatsächlicher Zwingenabstand',mm(g.clampSpacingActual)],
+     ['Zwingenpositionen ab Anfang',g.clampPositions.map(function(x){return fmt(x,2)}).join(' · ')+' mm']],
+    steps:['Zwingen gleichmäßig verteilen, erste und letzte nahe an den Enden setzen, abwechselnd oben/unten ansetzen.']};
+ }}
+];
+function toolById(id){return TOOLS.filter(function(t){return t.id===id})[0]}
+
+/* ---------- Navigation & Startseite ---------- */
+var currentView='start';
+function show(view){
+  currentView=view;
+  document.querySelectorAll('main section.view').forEach(function(s){s.classList.remove('active')});
+  $('view-'+view).classList.add('active');
+  document.querySelectorAll('#bottomNav button').forEach(function(b){
+    b.classList.toggle('active', b.dataset.nav===view || (b.dataset.nav==='zuschnitt'&&view==='tool'&&currentTool==='zuschnitt'));
+  });
+  window.scrollTo(0,0);
+}
+function isFav(id){return state.favorites.indexOf(id)>-1}
+function toggleFav(id){
+  var i=state.favorites.indexOf(id);
+  if(i>-1)state.favorites.splice(i,1); else state.favorites.push(id);
+  save();
+}
+function tileHtml(t,top){
+  return '<button class="tile'+(top?' top':'')+'" data-tool="'+t.id+'"><span class="ic">'+t.icon+'</span><b>'+esc(t.title)+(isFav(t.id)?' ★':'')+'</b><span>'+esc(t.desc)+'</span></button>';
+}
+function bindTiles(root){
+  root.querySelectorAll('[data-tool]').forEach(function(b){
+    b.addEventListener('click',function(){openTool(b.dataset.tool)});
+  });
+  root.querySelectorAll('[data-go]').forEach(function(b){
+    b.addEventListener('click',function(){go(b.dataset.go)});
+  });
+}
+function go(target){
+  if(target==='rechner'){renderCalculator();show('rechner')}
+  else if(target==='projekte'){renderProjects();show('projekte')}
+  else if(target==='formeln'){renderFormulas();show('formeln')}
+  else if(target==='einstellungen'){renderSettings();show('einstellungen')}
+  else if(target==='mehr'){renderMenu();show('mehr')}
+  else if(target==='start'){renderHome();show('start')}
+  else openTool(target);
+}
+function searchTools(q){
+  q=(q||'').toLowerCase().trim();
+  if(!q)return TOOLS;
+  return TOOLS.filter(function(t){
+    return (t.title+' '+t.desc+' '+t.keywords+' '+t.group).toLowerCase().indexOf(q)>-1;
+  });
+}
+function renderHome(){
+  var proj=activeProject();
+  var favs=TOOLS.filter(function(t){return isFav(t.id)});
+  var groups={};
+  TOOLS.forEach(function(t){(groups[t.group]=groups[t.group]||[]).push(t)});
+  var html='<div class="card"><h2>Suche</h2>'
+    +'<input class="searchbox" id="homeSearch" type="search" placeholder="🔎 Rechner suchen, z. B. Segmentring …">'
+    +'<div id="homeSearchResults" style="margin-top:12px"></div></div>'
+    +'<div class="grouptitle">Deine Top 3</div><div class="tiles top3">'
+    +'<button class="tile top" data-go="rechner"><span class="ic">🧮</span><b>Standardrechner</b><span>Klammern, Prozent, Wurzel, Potenz, Verlauf und Speicher – alles in mm.</span></button>'
+    +'<button class="tile top" data-go="projekte"><span class="ic">📋</span><b>Laufende Projekte</b><span>'+state.projects.length+' Projekt(e) · aktiv: '+esc(proj.name)+' ('+proj.parts.length+' Teile)</span></button>'
+    +'<button class="tile top" id="homeSearchTile"><span class="ic">🔎</span><b>Sucheingabe</b><span>Alle Rechner durchsuchen, z. B. „Zuschnitt“ oder „Dübel“.</span></button>'
+    +'</div>';
+  if(favs.length){
+    html+='<div class="grouptitle">★ Favoriten</div><div class="tiles">'+favs.map(function(t){return tileHtml(t)}).join('')+'</div>';
+  }
+  Object.keys(groups).forEach(function(g){
+    html+='<div class="grouptitle">'+esc(g)+'</div><div class="tiles">'+groups[g].map(function(t){return tileHtml(t)}).join('')+'</div>';
+  });
+  html+='<div class="grouptitle">Mehr</div><div class="tiles">'
+    +'<button class="tile" data-go="formeln"><span class="ic">ƒx</span><b>Formelübersicht</b><span>Durchsuchbar, mit Erklärung, Beispiel und Skizze.</span></button>'
+    +'<button class="tile" data-go="einstellungen"><span class="ic">⚙️</span><b>Einstellungen</b><span>Schnittfuge, Zugaben, Werkzeuge, Holzarten, Design und mehr.</span></button>'
+    +'</div>';
+  $('view-start').innerHTML=html;
+  bindTiles($('view-start'));
+  var input=$('homeSearch');
+  function renderResults(){
+    var q=input.value.trim();
+    $('homeSearchResults').innerHTML=q
+      ? (searchTools(q).length?'<div class="tiles">'+searchTools(q).map(function(t){return tileHtml(t)}).join('')+'</div>'
+        :'<div class="empty">Kein Rechner gefunden.</div>')
+      : '';
+    bindTiles($('homeSearchResults'));
+  }
+  input.addEventListener('input',renderResults);
+  $('homeSearchTile').addEventListener('click',function(){input.focus();window.scrollTo(0,0)});
+}
+function renderMenu(){
+  var groups={};
+  TOOLS.forEach(function(t){(groups[t.group]=groups[t.group]||[]).push(t)});
+  var html='<div class="card"><h2>Alle Rechner</h2>'
+    +'<input class="searchbox" id="menuSearch" type="search" placeholder="🔎 Suchen …">'
+    +'<div id="menuResults" style="margin-top:12px"></div></div>';
+  Object.keys(groups).forEach(function(g){
+    html+='<div class="grouptitle">'+esc(g)+'</div><div class="tiles">'+groups[g].map(function(t){return tileHtml(t)}).join('')+'</div>';
+  });
+  html+='<div class="grouptitle">App</div><div class="tiles">'
+    +'<button class="tile" data-go="formeln"><span class="ic">ƒx</span><b>Formelübersicht</b><span>Formeln mit Erklärung und Beispiel.</span></button>'
+    +'<button class="tile" data-go="einstellungen"><span class="ic">⚙️</span><b>Einstellungen</b><span>Alles einstellbar, wird auf dem Gerät gespeichert.</span></button></div>';
+  $('view-mehr').innerHTML=html;
+  bindTiles($('view-mehr'));
+  $('menuSearch').addEventListener('input',function(){
+    var q=this.value.trim();
+    $('menuResults').innerHTML=q?(searchTools(q).length?'<div class="tiles">'+searchTools(q).map(function(t){return tileHtml(t)}).join('')+'</div>':'<div class="empty">Kein Rechner gefunden.</div>'):'';
+    bindTiles($('menuResults'));
+  });
+}
+
+/* ---------- Generische Rechner-Ansicht ---------- */
+var currentTool=null;
+function fieldHtml(f){
+  var def=typeof f.def==='function'?f.def():f.def;
+  if(f.type==='checkbox'){
+    return '<label class="check"><input type="checkbox" id="tf-'+f.k+'"'+(def?' checked':'')+'> '+esc(f.label)+'</label>';
+  }
+  if(f.type==='select'){
+    var opts=(typeof f.options==='function'?f.options():f.options)||[];
+    var labels={'2d':'2D – aus der Platte','1d':'1D – aus Leisten/Brettern','aussen':'Außen','innen':'Innen',
+      'weich':'Weichholz (1:6)','hart':'Hartholz (1:8)','nut-feder':'Nut und Feder','ueberblattung':'Überblattung',
+      'duebel':'Dübel','loecher':'Bohrlochreihe','latten':'Latten','radius':'Aus Radius und Winkel','sehne':'Aus Sehne und Stichmaß',
+      'schablone':'Schablone / Kopierring','bahnen':'Nut/Tasche in Bahnen','tiefe':'Tiefe in Durchgängen','kreis':'Kreisschablone',
+      'nut':'Nut','falz':'Falz','profil':'Profil','leisten':'Leisten / Verleimung','endgrain':'Stirnholz (Endgrain)',
+      'rille':'Saft-/Griffrille','fase':'Fase & Eckenradius','zapfen':'Schlitz und Zapfen','zinken':'Zinken',
+      'lamello':'Lamello','gehrung':'Gehrung','korpus':'Korpus','schublade':'Schublade','reihe':'Bohrlochreihe',
+      'senkung':'Senkung','schraube':'Schraubenlänge','vieleck':'Vieleck','stern':'Stern'};
+    return '<div class="field"><label>'+esc(f.label)+'</label><select id="tf-'+f.k+'">'
+      +opts.map(function(o){var lab=labels[o]||(o.charAt(0).toUpperCase()+o.slice(1));return '<option value="'+esc(o)+'"'+(o===def?' selected':'')+'>'+esc(lab)+'</option>'}).join('')
+      +'</select></div>';
+  }
+  if(f.type==='textarea'){
+    return '<div class="field"><label>'+esc(f.label)+'</label><textarea id="tf-'+f.k+'" rows="5" placeholder="Schneidebrett;400;300;1;ja"></textarea></div>';
+  }
+  return '<div class="field"><label>'+esc(f.label)+'</label><input id="tf-'+f.k+'" type="number" inputmode="decimal" step="any"'
+    +(def!==undefined&&def!==null?' value="'+def+'"':'')+'></div>';
+}
+function openTool(id){
+  var t=toolById(id); if(!t)return;
+  currentTool=id;
+  $('view-tool').innerHTML='<div class="card"><div style="display:flex;align-items:flex-start;gap:8px">'
+    +'<div style="flex:1"><h2>'+t.icon+' '+esc(t.title)+'</h2><p class="hint">'+esc(t.desc)+' Alle Maße in mm, Ergebnisse auf 0,01 mm gerundet.</p></div>'
+    +'<button class="star'+(isFav(id)?' on':'')+'" id="toolFav" aria-label="Favorit">'+(isFav(id)?'★':'☆')+'</button></div>'
+    +'<div class="grid">'+t.fields.map(fieldHtml).join('')+'</div>'
+    +'<div class="result" id="toolResult"></div><div id="toolSvg"></div><div class="steps" id="toolSteps"></div></div>';
+  show('tool');
+  $('toolFav').addEventListener('click',function(){toggleFav(id);openTool(id)});
+  function compute(){
+    var v={};
+    t.fields.forEach(function(f){
+      var el=$('tf-'+f.k);
+      if(f.type==='checkbox')v[f.k]=el.checked;
+      else if(f.type==='select'||f.type==='textarea')v[f.k]=el.value;
+      else{var n=parseFloat(String(el.value).replace(',','.'));v[f.k]=isNaN(n)?null:n}
+    });
+    var out=null;
+    try{out=t.compute(v,settings())}catch(e){out={error:'Bitte Eingaben prüfen.'}}
+    if(!out){$('toolResult').innerHTML='';$('toolSvg').innerHTML='';$('toolSteps').innerHTML='';return}
+    if(out.error){$('toolResult').innerHTML='<span class="err">'+esc(out.error)+'</span>';$('toolSvg').innerHTML='';$('toolSteps').innerHTML='';return}
+    $('toolResult').innerHTML=out.rows.map(function(r){
+      return esc(r[0])+': <b'+(r[2]?' class="big"':'')+'>'+esc(r[1])+'</b><br>';
+    }).join('');
+    $('toolSvg').innerHTML=out.svg||'';
+    $('toolSteps').innerHTML=out.steps?'<b>So wird gerechnet:</b><br>'+out.steps.map(esc).join('<br>'):'';
+  }
+  t.fields.forEach(function(f){
+    var el=$('tf-'+f.k);
+    el.addEventListener('input',compute); el.addEventListener('change',compute);
+  });
+  compute();
+}
+
+/* ---------- Standardrechner ---------- */
+var expr='';
+function renderCalculator(){
+  $('view-rechner').innerHTML='<div class="card"><h2>🧮 Standardrechner</h2>'
+    +'<p class="hint">Alles in mm, Ergebnis auf 0,01 mm gerundet. Prozent wirkt auf die Zahl davor – für „10 % mehr“ rechne ×1,1.</p>'
+    +'<div id="display">0</div><div id="calcResult"></div>'
+    +'<div class="keys" id="memKeys" style="margin-bottom:9px"></div>'
+    +'<div class="keys" id="keys"></div>'
+    +'<h3>Verlauf</h3><div class="hist" id="calcHist"></div>'
+    +'<div class="btnrow"><button class="btn secondary" id="histClear">Verlauf löschen</button>'
+    +'<button class="btn secondary" id="calcToPart">Ergebnis merken</button></div></div>';
+  var memDefs=['MC','MR','M+','M−'];
+  memDefs.forEach(function(k){
+    var b=document.createElement('button');b.textContent=k;b.className='op mem';b.type='button';
+    b.addEventListener('click',function(){
+      var cur=0; try{cur=HR.evaluate(expr||'0')}catch(e){}
+      if(k==='MC')state.calcMemory=0;
+      if(k==='MR')expr=String(state.calcMemory).replace('.',',');
+      if(k==='M+')state.calcMemory+=cur;
+      if(k==='M−')state.calcMemory-=cur;
+      save();renderCalcDisplay();
+    });
+    $('memKeys').appendChild(b);
+  });
+  var keyDefs=['C','(',')','÷','√','^','π','×','7','8','9','−','4','5','6','+','±','0',',','%','=','⌫','x²'];
+  keyDefs.forEach(function(k){
+    var b=document.createElement('button');b.textContent=k;b.type='button';
+    if('÷×−+%^√π'.indexOf(k)>-1||k==='C'||k==='⌫'||k==='('||k===')'||k==='±'||k==='x²')b.className='op';
+    if(k==='=')b.className='eq';
+    b.addEventListener('click',function(){pressKey(k)});
+    $('keys').appendChild(b);
+  });
+  $('histClear').addEventListener('click',function(){state.calcHistory=[];save();renderCalcDisplay()});
+  $('calcToPart').addEventListener('click',function(){
+    try{
+      var v=HR.evaluate(expr);
+      state.calcHistory.unshift('Gemerkt: '+fmt(v,2)+' mm');
+      state.calcHistory=state.calcHistory.slice(0,30);save();renderCalcDisplay();
+    }catch(e){}
+  });
+  renderCalcDisplay();
+}
+function pressKey(k){
+  if(k==='C')expr='';
+  else if(k==='⌫')expr=expr.slice(0,-1);
+  else if(k==='±'){try{expr=String(-HR.evaluate(expr||'0')).replace('.',',')}catch(e){}}
+  else if(k==='x²'){try{var v=HR.evaluate(expr||'0');expr=String(v*v).replace('.',',')}catch(e){}}
+  else if(k==='√')expr+='√(';
+  else if(k==='='){
+    try{
+      var r=HR.evaluate(expr);
+      state.calcHistory.unshift(expr+' = '+fmt(r,2));
+      state.calcHistory=state.calcHistory.slice(0,30);
+      expr=String(HR.round2(r)).replace('.',',');
+      save();
+    }catch(e){$('calcResult').innerHTML='<span class="err">Bitte Eingabe prüfen</span>';return}
+  }
+  else expr+=k;
+  renderCalcDisplay();
+}
+function renderCalcDisplay(){
+  if(!$('display'))return;
+  $('display').textContent=expr||'0';
+  if(!expr){$('calcResult').innerHTML='Speicher: <b>'+fmt(state.calcMemory,2)+' mm</b>';}
+  else{
+    try{$('calcResult').innerHTML='= <b>'+fmt(HR.evaluate(expr),2)+' mm</b> · Speicher: '+fmt(state.calcMemory,2)+' mm'}
+    catch(e){$('calcResult').textContent='…'}
+  }
+  $('calcHist').innerHTML=state.calcHistory.length
+    ? state.calcHistory.map(function(h){return esc(h)}).join('<br>')
+    : 'Noch keine Rechnungen.';
+}
+
+/* ---------- Formelübersicht ---------- */
+function sketch(kind){
+  var s='stroke="var(--wood2)" fill="none" stroke-width="3"';
+  var shapes={
+    rechteck:'<rect x="15" y="25" width="90" height="55" '+s+'/>',
+    kreis:'<circle cx="60" cy="52" r="38" '+s+'/><line x1="22" y1="52" x2="98" y2="52" '+s+'/>',
+    dreieck:'<path d="M15 85 L105 85 L45 20 Z" '+s+'/>',
+    trapez:'<path d="M35 25 L85 25 L105 85 L15 85 Z" '+s+'/>',
+    ring:'<circle cx="60" cy="52" r="38" '+s+'/><circle cx="60" cy="52" r="20" '+s+'/>',
+    winkel:'<path d="M15 85 L105 85 L105 20" '+s+'/><path d="M15 85 L85 35" '+s+'/>',
+    segment:'<path d="M20 80 A45 45 0 0 1 100 80 Z" '+s+'/>',
+    vieleck:'<path d="M60 12 L98 40 L84 88 L36 88 L22 40 Z" '+s+'/>'
+  };
+  return '<svg width="120" height="104" viewBox="0 0 120 104" aria-hidden="true">'+(shapes[kind]||shapes.rechteck)+'</svg>';
+}
+var FORMULAS=[
+ ['Rechteckfläche','A = Länge × Breite','Beispiel: 400 × 300 mm = 120.000 mm² = 1.200,00 cm².','rechteck'],
+ ['Kreisfläche','A = π × d² ÷ 4','Beispiel: d = 200 mm → 31.415,93 mm². Umfang = π × d.','kreis'],
+ ['Dreieckfläche','A = Grundseite × Höhe ÷ 2','Beispiel: 600 × 400 ÷ 2 = 120.000 mm².','dreieck'],
+ ['Trapezfläche','A = (a + c) ÷ 2 × h','a und c sind die parallelen Seiten.','trapez'],
+ ['Ringfläche','A = π × (D² − d²) ÷ 4','D außen, d innen, z. B. bei einem Loch.','ring'],
+ ['Ellipsenfläche','A = π × a × b ÷ 4','a und b sind die vollen Achsenlängen.','kreis'],
+ ['Volumen','V = Fläche × Dicke','mm³ ÷ 1.000.000 = Liter.','rechteck'],
+ ['Gewicht','Gewicht = Volumen × Dichte','Dichte je Holzart steht in den Einstellungen, Richtwert.','rechteck'],
+ ['Gehrungswinkel','Sägewinkel = 180° ÷ Eckenanzahl','Rechteck 45,00°, Sechseck 30,00°, Achteck 22,50°.','winkel'],
+ ['Segmentring','Außenkante = D × sin(180° ÷ Segmente)','Beispiel: D = 300 mm, 12 Segmente → 77,65 mm.','ring'],
+ ['Diagonale','d = √(Länge² + Breite²)','Beide Diagonalen gleich = im Winkel.','winkel'],
+ ['Sehne','Sehne = 2 × Radius × sin(Winkel ÷ 2)','Gerade Verbindung zweier Punkte auf dem Kreis.','segment'],
+ ['Stichmaß','Stichmaß = Radius × (1 − cos(Winkel ÷ 2))','Höhe des Bogens über der Sehne.','segment'],
+ ['Vieleckfläche','A = n × Seite² ÷ (4 × tan(180° ÷ n))','n = Eckenanzahl.','vieleck'],
+ ['Lattenaufteilung','Fuge = (Gesamt − n × Lattenbreite) ÷ (n + 1)','Gleiche Fugen auch an den Rändern.','rechteck'],
+ ['Bohrlochabstand','Abstand = (Länge − 2 × Rand) ÷ (n − 1)','Randabstand bis zur Lochmitte.','rechteck'],
+ ['Zuschnitt-Stückzahl','Stücke = ⌊(Länge + Fuge) ÷ (Stück + Fuge)⌋','Schnittfuge aus den Einstellungen.','rechteck'],
+ ['Schablonen-Offset','Offset = (Kopierring − Fräser) ÷ 2','Oberfräse: Schablone um 2 × Offset größer/kleiner.','kreis'],
+ ['Zapfendicke','Zapfen ≈ Holzdicke ÷ 3','Wangen je Seite gleich stark.','rechteck'],
+ ['Zinkenwinkel','Winkel = arctan(1 ÷ Verhältnis)','1:6 Weichholz ≈ 9,46°, 1:8 Hartholz ≈ 7,13°.','winkel'],
+ ['Schraubenlänge','Länge ≈ 2,5–3 × Brettdicke','Für das durchzuschraubende Brett.','rechteck'],
+ ['Prozent-Zuschlag','Neu = Alt × (1 + Prozent ÷ 100)','Beispiel +10 %: × 1,1.','rechteck']
+];
+function renderFormulas(){
+  $('view-formeln').innerHTML='<div class="card"><h2>ƒx Formelübersicht</h2>'
+    +'<p class="hint">Durchsuchbar, mit Erklärung, Beispiel und Skizze. Stern = Favorit.</p>'
+    +'<input class="searchbox" id="formulaSearch" type="search" placeholder="🔎 Formel suchen, z. B. Gehrung …">'
+    +'<div id="formulaList" style="margin-top:8px"></div></div>';
+  function draw(){
+    var q=$('formulaSearch').value.toLowerCase();
+    var list=FORMULAS.filter(function(f){return !q||(f[0]+' '+f[1]+' '+f[2]).toLowerCase().indexOf(q)>-1});
+    list.sort(function(a,b){
+      var fa=state.formulaFavorites.indexOf(a[0])>-1?0:1, fb=state.formulaFavorites.indexOf(b[0])>-1?0:1;
+      return fa-fb;
+    });
+    $('formulaList').innerHTML=list.length?list.map(function(f){
+      var fav=state.formulaFavorites.indexOf(f[0])>-1;
+      return '<div class="formula"><div>'+sketch(f[3])+'</div><div class="grow"><b>'+esc(f[0])+'</b><code>'+esc(f[1])+'</code><p>'+esc(f[2])+'</p></div>'
+        +'<button class="star'+(fav?' on':'')+'" data-formula="'+esc(f[0])+'" aria-label="Favorit">'+(fav?'★':'☆')+'</button></div>';
+    }).join(''):'<div class="empty">Keine Formel gefunden.</div>';
+    $('formulaList').querySelectorAll('[data-formula]').forEach(function(b){
+      b.addEventListener('click',function(){
+        var name=b.dataset.formula,i=state.formulaFavorites.indexOf(name);
+        if(i>-1)state.formulaFavorites.splice(i,1);else state.formulaFavorites.push(name);
+        save();draw();
+      });
+    });
+  }
+  $('formulaSearch').addEventListener('input',draw);
+  draw();
+}
+
+/* ---------- Projekte & Stückliste ---------- */
+function downloadFile(name,content,type){
+  if(window.AndroidBridge && AndroidBridge.saveFile){
+    try{AndroidBridge.saveFile(name,content);return true}catch(e){}
+  }
+  var blob=new Blob([content],{type:type||'application/json'});
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);a.download=name;
+  document.body.appendChild(a);a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},800);
+  return true;
+}
+function projectTotals(p){
+  var plateArea=(p.plateLength&&p.plateWidth)?p.plateLength*p.plateWidth/1e6:0;
+  return HR.partsTotals(p.parts,woodDensity(p.woodName),plateArea,settings().wastePercent);
+}
+function renderProjects(){
+  var p=activeProject();
+  var woodOpts=settings().woodTypes.map(function(w){
+    return '<option value="'+esc(w.name)+'"'+(w.name===p.woodName?' selected':'')+'>'+esc(w.name)+' ('+w.density+' kg/m³)</option>';
+  }).join('');
+  var thickOpts=settings().standardThicknesses.map(function(t){return '<option value="'+t+'">'+fmt(t,2)+' mm</option>'}).join('');
+  $('view-projekte').innerHTML=
+    '<div class="card"><h2>📋 Laufende Projekte</h2>'
+    +'<div class="field"><label>Aktives Projekt</label><select id="projSelect">'
+    +state.projects.map(function(x){return '<option value="'+x.id+'"'+(x.id===p.id?' selected':'')+'>'+esc(x.name)+' ('+x.parts.length+' Teile)</option>'}).join('')
+    +'</select></div>'
+    +'<div class="field"><label>Projektname</label><input id="projName" type="text" value="'+esc(p.name)+'"></div>'
+    +'<div class="btnrow"><button class="btn secondary" id="projNew">＋ Neues Projekt</button>'
+    +'<button class="btn secondary" id="projDup">Projekt duplizieren</button></div>'
+    +'<div class="btnrow"><button class="btn secondary" id="projPdf">Stückliste als PDF / Drucken</button>'
+    +'<button class="btn danger" id="projDelete">Projekt löschen</button></div>'
+    +'<p class="hint" style="margin-top:10px">Projekte werden dauerhaft auf diesem Gerät gespeichert. Für den Wechsel zwischen iPhone und Android unten die Sicherung exportieren/importieren.</p></div>'
+
+    +'<div class="card"><h2>Teil hinzufügen</h2>'
+    +'<div class="field"><label>Name</label><input id="partName" type="text" placeholder="z. B. Leiste Eiche"></div>'
+    +'<div class="grid">'
+    +'<div class="field"><label>Länge (mm)</label><input id="partL" type="number" inputmode="decimal" step="any"></div>'
+    +'<div class="field"><label>Breite (mm)</label><input id="partB" type="number" inputmode="decimal" step="any"></div>'
+    +'<div class="field"><label>Dicke (mm)</label><input id="partT" type="number" inputmode="decimal" step="any" list="thickList" value="19"><datalist id="thickList">'+thickOpts+'</datalist></div>'
+    +'<div class="field"><label>Anzahl</label><input id="partN" type="number" inputmode="numeric" value="1"></div>'
+    +'<div class="field"><label>Material</label><input id="partMat" type="text" placeholder="z. B. Eiche massiv"></div>'
+    +'<div class="field"><label>Notiz</label><input id="partNote" type="text" placeholder="optional"></div>'
+    +'</div><button class="btn" id="partAdd">＋ Zur Stückliste</button>'
+    +'<div class="result" id="partMsg"></div></div>'
+
+    +'<div class="card"><h2>Stückliste: '+esc(p.name)+'</h2><div id="partsList"></div>'
+    +'<h3>Summen &amp; Plattenbedarf</h3><div class="grid">'
+    +'<div class="field"><label>Holzart (für Gewicht)</label><select id="projWood">'+woodOpts+'</select></div>'
+    +'<div class="field"><label>Verschnitt-Zuschlag (%)</label><input id="projWaste" type="number" inputmode="decimal" step="any" value="'+settings().wastePercent+'"></div>'
+    +'<div class="field"><label>Plattenlänge (mm, frei)</label><input id="projPlateL" type="number" inputmode="decimal" step="any" value="'+(p.plateLength||'')+'"></div>'
+    +'<div class="field"><label>Plattenbreite (mm, frei)</label><input id="projPlateB" type="number" inputmode="decimal" step="any" value="'+(p.plateWidth||'')+'"></div>'
+    +'</div><div class="result" id="projTotals"></div>'
+    +'<div class="btnrow"><button class="btn secondary" id="gotoCut">Zum Zuschnitt-Rechner</button>'
+    +'<button class="btn danger" id="partsClear">Alle Teile löschen</button></div></div>'
+
+    +'<div class="card"><h2>Sicherung (iPhone ↔ Android)</h2>'
+    +'<p class="hint">Exportiert alle Projekte und Einstellungen als Datei. Auf dem anderen Handy hier wieder importieren.</p>'
+    +'<div class="btnrow"><button class="btn" id="backupExport">Sicherung exportieren</button>'
+    +'<label class="btn secondary" style="text-align:center;padding:12px 16px">Sicherung importieren<input id="backupImport" type="file" accept=".json,application/json" style="display:none"></label></div>'
+    +'<div class="field" style="margin-top:12px"><label>Oder Sicherung als Text einfügen</label><textarea id="backupText" rows="4" placeholder="Sicherungstext hier einfügen …"></textarea></div>'
+    +'<button class="btn secondary" id="backupImportText">Text importieren</button>'
+    +'<div class="result" id="backupMsg"></div></div>';
+
+  function num(id){var v=parseFloat(String($(id).value).replace(',','.'));return isNaN(v)?null:v}
+  function drawParts(){
+    var wrap=$('partsList');
+    if(!p.parts.length){wrap.innerHTML='<div class="empty">Noch keine Teile in diesem Projekt.</div>'}
+    else{
+      wrap.innerHTML='';
+      p.parts.forEach(function(part,idx){
+        var d=document.createElement('div');d.className='part';
+        var left=document.createElement('div');
+        left.innerHTML='<b></b><small></small>';
+        left.querySelector('b').textContent=(part.count>1?part.count+'× ':'')+part.name;
+        left.querySelector('small').textContent=fmt(part.length,2)+' × '+fmt(part.width,2)+' × '+fmt(part.thickness,2)+' mm · '
+          +areaText(part.length*part.width*part.count)
+          +(part.material?' · '+part.material:'')+(part.note?' · '+part.note:'');
+        var del=document.createElement('button');del.className='del';del.textContent='✕';
+        del.setAttribute('aria-label','Teil löschen');
+        del.addEventListener('click',function(){p.parts.splice(idx,1);save();drawParts()});
+        d.appendChild(left);d.appendChild(del);wrap.appendChild(d);
+      });
+    }
+    var t=projectTotals(p);
+    $('projTotals').innerHTML=p.parts.length?
+      'Teile gesamt: <b>'+fmt(t.count,0)+'</b><br>'
+      +'Fläche gesamt: <b class="big">'+areaText(t.areaMm2)+'</b><br>'
+      +'Volumen: <b>'+fmt(t.volumeMm3/1e6,2)+' Liter</b><br>'
+      +'Gewicht ca.: <b>'+kg(t.weightKg)+'</b><br>'
+      +'Kantenlänge gesamt: <b>'+mm(t.edgeMm)+'</b><br>'
+      +(t.plates!==null?'Plattenbedarf: <b>'+fmt(t.plates,0)+' Platte(n)</b> ('+fmt(t.platesExact,2)+' rechnerisch, inkl. Verschnitt)<br>':'')
+      :'';
+  }
+  drawParts();
+
+  $('projSelect').addEventListener('change',function(){state.activeProjectId=this.value;save();renderProjects()});
+  $('projName').addEventListener('change',function(){p.name=this.value.trim()||p.name;save();renderProjects()});
+  $('projNew').addEventListener('click',function(){
+    var np={id:HR.newId(),name:'Projekt '+(state.projects.length+1),createdAt:new Date().toISOString(),
+      parts:[],plateLength:2500,plateWidth:1250,woodName:p.woodName};
+    state.projects.push(np);state.activeProjectId=np.id;save();renderProjects();
+  });
+  $('projDup').addEventListener('click',function(){
+    var copy=JSON.parse(JSON.stringify(p));
+    copy.id=HR.newId();copy.name=p.name+' (Kopie)';copy.createdAt=new Date().toISOString();
+    copy.parts.forEach(function(part){part.id=HR.newId()});
+    state.projects.push(copy);state.activeProjectId=copy.id;save();renderProjects();
+  });
+  $('projDelete').addEventListener('click',function(){
+    if(state.projects.length<2){alert('Das letzte Projekt kann nicht gelöscht werden.');return}
+    if(!confirm('Projekt „'+p.name+'“ wirklich löschen?'))return;
+    state.projects=state.projects.filter(function(x){return x.id!==p.id});
+    state.activeProjectId=state.projects[0].id;save();renderProjects();
+  });
+  $('partAdd').addEventListener('click',function(){
+    var l=num('partL'),b=num('partB'),t=num('partT'),n=num('partN')||1;
+    if(!l||!b||!t){$('partMsg').innerHTML='<span class="err">Bitte Länge, Breite und Dicke eingeben.</span>';return}
+    p.parts.push({id:HR.newId(),name:$('partName').value.trim()||'Teil '+(p.parts.length+1),
+      length:l,width:b,thickness:t,count:n,material:$('partMat').value.trim(),note:$('partNote').value.trim()});
+    save();drawParts();
+    $('partMsg').innerHTML='✓ Hinzugefügt und gespeichert.';
+    $('partName').value='';$('partL').value='';$('partB').value='';$('partN').value='1';$('partNote').value='';
+  });
+  $('partsClear').addEventListener('click',function(){
+    if(p.parts.length&&confirm('Alle Teile dieses Projekts löschen?')){p.parts=[];save();drawParts()}
+  });
+  $('gotoCut').addEventListener('click',function(){openTool('zuschnitt')});
+  ['projWood','projWaste','projPlateL','projPlateB'].forEach(function(id){
+    $(id).addEventListener('change',function(){
+      p.woodName=$('projWood').value;
+      settings().wastePercent=num('projWaste')||0;
+      p.plateLength=num('projPlateL');p.plateWidth=num('projPlateB');
+      save();drawParts();
+    });
+  });
+  $('projPdf').addEventListener('click',function(){
+    var t=projectTotals(p);
+    $('printArea').innerHTML='<h1>Holzrechner – Stückliste</h1><h2>'+esc(p.name)+'</h2>'
+      +'<p>Alle Maße in mm · Holzart für Gewicht: '+esc(p.woodName)+'</p>'
+      +'<table><thead><tr><th>Anzahl</th><th>Name</th><th>Länge</th><th>Breite</th><th>Dicke</th><th>Material</th><th>Notiz</th></tr></thead><tbody>'
+      +p.parts.map(function(part){return '<tr><td>'+part.count+'</td><td>'+esc(part.name)+'</td><td>'+fmt(part.length,2)+'</td><td>'+fmt(part.width,2)+'</td><td>'+fmt(part.thickness,2)+'</td><td>'+esc(part.material||'')+'</td><td>'+esc(part.note||'')+'</td></tr>'}).join('')
+      +'</tbody></table><p>Fläche gesamt: '+areaText(t.areaMm2)+' · Volumen: '+fmt(t.volumeMm3/1e6,2)+' Liter · Gewicht ca.: '+kg(t.weightKg)
+      +' · Kantenlänge: '+mm(t.edgeMm)+(t.plates!==null?' · Plattenbedarf: '+t.plates+' Platte(n)':'')+'</p>';
+    if(window.AndroidBridge && AndroidBridge.printPage){try{AndroidBridge.printPage();return}catch(e){}}
+    window.print();
+  });
+  $('backupExport').addEventListener('click',function(){
+    downloadFile('holzrechner-sicherung.json',HR.serializeBackup(state),'application/json');
+    $('backupMsg').innerHTML='✓ Sicherung erstellt. Datei auf das andere Handy übertragen und dort importieren.';
+  });
+  function doImport(text){
+    try{
+      state=HR.parseBackup(text);save();applyDesign();applyWakeLock();renderProjects();
+      $('backupMsg').innerHTML='✓ Sicherung importiert: '+state.projects.length+' Projekt(e).';
+    }catch(e){$('backupMsg').innerHTML='<span class="err">Import fehlgeschlagen: keine gültige Sicherung.</span>'}
+  }
+  $('backupImport').addEventListener('change',function(){
+    var file=this.files&&this.files[0]; if(!file)return;
+    var reader=new FileReader();
+    reader.onload=function(){doImport(String(reader.result||''))};
+    reader.readAsText(file);
+  });
+  $('backupImportText').addEventListener('click',function(){doImport($('backupText').value)});
+}
+
+/* ---------- Einstellungen ---------- */
+function renderSettings(){
+  var s=settings();
+  function sel(id,label,options,val){
+    return '<div class="field"><label>'+label+'</label><select id="'+id+'">'
+      +options.map(function(o){return '<option value="'+o[0]+'"'+(o[0]===val?' selected':'')+'>'+o[1]+'</option>'}).join('')
+      +'</select></div>';
+  }
+  function numField(id,label,val){
+    return '<div class="field"><label>'+label+'</label><input id="'+id+'" type="number" inputmode="decimal" step="any" value="'+val+'"></div>';
+  }
+  $('view-einstellungen').innerHTML='<div class="card"><h2>⚙️ Einstellungen</h2>'
+    +'<p class="hint">Alles wird dauerhaft auf diesem Gerät gespeichert und überlebt Neustart und Reload. Keine Werbung, kein Konto, keine Datenübertragung.</p>'
+    +'<h3>Design &amp; Bedienung</h3><div class="grid">'
+    +sel('setTheme','Design',[['auto','Automatisch (System)'],['hell','Hell'],['dunkel','Dunkel']],s.theme)
+    +sel('setColor','Farben',[['holz','Holz'],['gruen','Grün'],['blau','Blau'],['graphit','Graphit']],s.colorScheme)
+    +sel('setFont','Schriftgröße',[['klein','Klein'],['normal','Normal'],['gross','Groß']],s.fontSize)
+    +'</div>'
+    +'<label class="check"><input type="checkbox" id="setVibration"'+(s.vibration?' checked':'')+'> Vibration bei Eingaben (keine Töne)</label>'
+    +'<label class="check"><input type="checkbox" id="setWake"'+(s.wakeLock?' checked':'')+'> Bildschirm während der Benutzung anlassen</label>'
+    +'<h3>Maße &amp; Zugaben (mm)</h3><div class="grid">'
+    +numField('setKerf','Schnittfuge / Sägeblattstärke',s.kerf)
+    +numField('setPlaner','Hobelzugabe',s.planerAllowance)
+    +numField('setSanding','Schleifzugabe',s.sandingAllowance)
+    +numField('setTrim','Besäumzugabe',s.trimmingAllowance)
+    +numField('setWaste','Verschnitt-Zuschlag Stückliste (%)',s.wastePercent)
+    +'<div class="field"><label>Standarddicken (Komma-Liste)</label><input id="setThickness" type="text" value="'+esc(s.standardThicknesses.join(', '))+'"></div>'
+    +'</div>'
+    +'<h3>Werkzeugliste</h3><p class="hint">Eine Zeile je Werkzeug: Name;Typ;Maß in mm – z. B. Kreissägeblatt;Sägeblatt;3,2</p>'
+    +'<div class="field"><textarea id="setTools" rows="6">'
+    +esc(s.tools.map(function(t){return t.name+';'+t.type+';'+String(t.size).replace('.',',')}).join('\n'))
+    +'</textarea></div>'
+    +'<h3>Holzarten &amp; Dichte</h3><p class="hint">Eine Zeile je Holzart: Name;Dichte in kg/m³ – für die ungefähre Gewichtsberechnung.</p>'
+    +'<div class="field"><textarea id="setWood" rows="8">'
+    +esc(s.woodTypes.map(function(w){return w.name+';'+w.density}).join('\n'))
+    +'</textarea></div>'
+    +'<div class="result" id="setMsg"></div>'
+    +'<div class="btnrow"><button class="btn" id="setSave">Einstellungen speichern</button>'
+    +'<button class="btn danger" id="setReset">Auf Standard zurücksetzen</button></div>'
+    +'<p class="hint" style="margin-top:10px">Sicherung für den Wechsel zwischen iPhone und Android findest du unter „Projekte“.</p></div>';
+
+  $('setSave').addEventListener('click',function(){
+    function n(id,fallback){var v=parseFloat(String($(id).value).replace(',','.'));return isNaN(v)?fallback:v}
+    s.theme=$('setTheme').value;s.colorScheme=$('setColor').value;s.fontSize=$('setFont').value;
+    s.vibration=$('setVibration').checked;s.wakeLock=$('setWake').checked;
+    s.kerf=n('setKerf',s.kerf);s.planerAllowance=n('setPlaner',s.planerAllowance);
+    s.sandingAllowance=n('setSanding',s.sandingAllowance);s.trimmingAllowance=n('setTrim',s.trimmingAllowance);
+    s.wastePercent=n('setWaste',s.wastePercent);
+    s.standardThicknesses=$('setThickness').value.split(/[,;]/).map(function(x){return parseFloat(x.replace(',','.'))}).filter(function(x){return x>0});
+    s.tools=$('setTools').value.split('\n').map(function(line){
+      var c=line.split(';').map(function(x){return x.trim()});
+      return c[0]?{name:c[0],type:c[1]||'Werkzeug',size:parseFloat(String(c[2]||'0').replace(',','.'))||0}:null;
+    }).filter(Boolean);
+    var woods=$('setWood').value.split('\n').map(function(line){
+      var c=line.split(';').map(function(x){return x.trim()});
+      var d=parseFloat(String(c[1]||'').replace(',','.'));
+      return (c[0]&&d>0)?{name:c[0],density:d}:null;
+    }).filter(Boolean);
+    if(woods.length)s.woodTypes=woods;
+    save();applyDesign();applyWakeLock();
+    $('setMsg').innerHTML='✓ Gespeichert. Gilt ab sofort in allen Rechnern.';
+  });
+  $('setReset').addEventListener('click',function(){
+    if(!confirm('Einstellungen auf Standard zurücksetzen? Projekte bleiben erhalten.'))return;
+    state.settings=HR.defaultSettings();save();applyDesign();applyWakeLock();renderSettings();
+  });
+}
+
+/* ---------- Start ---------- */
+document.querySelectorAll('#bottomNav button').forEach(function(b){
+  b.addEventListener('click',function(){go(b.dataset.nav==='zuschnitt'?'zuschnitt':b.dataset.nav)});
+});
+$('headSearch').addEventListener('click',function(){go('start');var i=$('homeSearch');if(i)i.focus()});
+$('headSettings').addEventListener('click',function(){go('einstellungen')});
+applyDesign();
+renderHome();
+show('start');
+applyWakeLock();
+if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
+  navigator.serviceWorker.register('sw.js').catch(function(){});
+}
+})();
+</script>
+</body>
+</html>
